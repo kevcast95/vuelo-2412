@@ -106,7 +106,11 @@ p{text-wrap:pretty}
 
 /* ---------- Ambiente (luces de fondo en vistas internas) ---------- */
 .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.ambient i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.28;animation:drift 16s ease-in-out infinite alternate}
+.ambient i{--o:.3;position:absolute;border-radius:50%;filter:blur(40px);opacity:var(--o);
+  animation:drift 16s ease-in-out infinite alternate,flicker 5.2s ease-in-out infinite}
+.ambient i:nth-child(2){animation-duration:16s,3.8s}
+.ambient i:nth-child(3){animation-duration:16s,6.4s}
+.ambient i:nth-child(4){animation-duration:16s,4.6s}
 .ambient i.r{background:radial-gradient(circle,rgba(255,46,77,.9),transparent 70%)}
 .ambient i.g{background:radial-gradient(circle,rgba(20,208,122,.8),transparent 70%)}
 .ambient i.y{background:radial-gradient(circle,rgba(255,201,74,.85),transparent 70%)}
@@ -154,11 +158,18 @@ body.home .ambient{display:none}
 .hero{position:relative;overflow:hidden;isolation:isolate;padding:56px 0 40px}
 .bokeh{position:absolute;inset:0;z-index:-1;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
-.bokeh i{position:absolute;border-radius:50%;filter:blur(18px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.bokeh i{--o:.6;position:absolute;border-radius:50%;filter:blur(18px);opacity:var(--o);
+  animation:drift 14s ease-in-out infinite alternate,flicker 4.4s ease-in-out infinite}
+.bokeh i:nth-child(2){animation-duration:14s,3.4s}
+.bokeh i:nth-child(3){animation-duration:14s,5.6s}
+.bokeh i:nth-child(7){animation-duration:14s,3.9s}
+/* Titileo irregular, como luces de pesebre: baja y sube a destiempo */
+@keyframes flicker{0%,100%{opacity:var(--o)}9%{opacity:calc(var(--o)*.5)}15%{opacity:calc(var(--o)*.95)}
+  32%{opacity:calc(var(--o)*.35)}47%{opacity:var(--o)}61%{opacity:calc(var(--o)*.65)}73%{opacity:calc(var(--o)*.28)}88%{opacity:calc(var(--o)*.9)}}
 .bokeh i.r{background:radial-gradient(circle,rgba(255,46,77,.9),rgba(255,46,77,0) 70%)}
 .bokeh i.g{background:radial-gradient(circle,rgba(20,208,122,.75),rgba(20,208,122,0) 70%)}
 .bokeh i.y{background:radial-gradient(circle,rgba(255,201,74,.85),rgba(255,201,74,0) 70%)}
-.bokeh i.sharp{filter:blur(4px);opacity:.5}
+.bokeh i.sharp{--o:.5;filter:blur(4px);animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(10px,-14px,0) scale(1.06)}}
 .stars{position:absolute;inset:0;z-index:-1;opacity:.55;background-image:
   radial-gradient(1px 1px at 18% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 6%,#fff 50%,transparent 51%),
@@ -439,7 +450,7 @@ const CONFIG = {
   mensajeFinal: "Gracias por este año. Te amo.",
   // MODO PRUEBA: todas las escalas abiertas y cualquier respuesta es válida
   // (escribe «fallo» para simular un error y ver la pista). ¡Pon false antes de regalarla!
-  modoPrueba: true,
+  modoPrueba: false,
   retos: [
     { id:"r1", title:"El reloj del árbol", type:"texto", origen:"Sala", destino:"Árbol",
       prompt:"Tengo agujas pero no coso, tengo números pero no soy teléfono. ¿Qué soy?",
