@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
+<meta name="description" content="Cinco retos de Navidad, cinco bonos de regalo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vuelo 24·12">
 <title>Vuelo 24·12 — Retos de Navidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -427,12 +435,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 1
 <div class="cel-fx" id="cel-fx" aria-hidden="true"></div>
 
 <!-- GSAP 3.13 (todos los plugins son gratuitos). Si no cargan, la app funciona sin animaciones. -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
 
 <script>
 /* =====================================================================
@@ -965,7 +973,7 @@ function viewArrival(){
 
 function viewOrganizer(){
   const qrs = R.map((r,i)=>({r,i})).filter(x=>x.r.type==="qr");
-  setTimeout(()=>loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js").then(()=>{
+  setTimeout(()=>loadScript("vendor/qrcode.js").then(()=>{
     document.querySelectorAll("[data-qr]").forEach(el=>{ const q=qrcode(0,"M"); q.addData(el.dataset.qr); q.make();
       el.innerHTML=q.createSvgTag({cellSize:6,margin:1,scalable:true}).replace("<svg ",'<svg class="qr" '); });
   }).catch(()=>document.querySelectorAll("[data-qr]").forEach(el=>el.textContent="No se pudo cargar el generador de QR (sin internet).")));
@@ -1097,7 +1105,7 @@ async function startScan(r){
   const video = box.querySelector("video"); video.srcObject = stream; await video.play().catch(()=>{});
   let detector=null;
   if ("BarcodeDetector" in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes("qr_code")) detector=new BarcodeDetector({formats:["qr_code"]}); }catch{} }
-  if (!detector) await loadScript("https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js").catch(()=>{});
+  if (!detector) await loadScript("vendor/jsQR.js").catch(()=>{});
   const canvas=document.createElement("canvas"), ctx=canvas.getContext("2d",{willReadFrequently:true});
   let last="", lastT=0, busy=false;
   const tick = async t => {
@@ -1115,9 +1123,14 @@ async function startScan(r){
   rafId=requestAnimationFrame(tick);
 }
 
+/* ============ PWA: funciona sin conexión una vez abierta ============ */
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
 /* ============ Trineo de Papá Noel (GSAP + MotionPathPlugin) ============ */
-const GSAP_SRC = "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js";
-const MP_SRC   = "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js";
+const GSAP_SRC = "vendor/gsap.min.js";
+const MP_SRC   = "vendor/MotionPathPlugin.min.js";
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 let fx = [];
 function killFx(){ fx.forEach(t=>t.kill()); fx=[]; }
