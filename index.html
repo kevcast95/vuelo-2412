@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Vuelo 24·12 — Retos de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens (DESIGN.md · dope.security style) ============ */
+:root{
+  --color-near-black:#090909; --color-almost-white:#f7f9fa; --color-soft-white:#f0f0f0;
+  --color-steel:#828384; --color-graphite:#474747; --color-iron:#423738; --color-ash:#6b6b6b;
+  --color-signal-violet:#af50ff; --color-lavender-mist:#e1bdff;
+  --hairline:rgba(247,249,250,.16); --hairline-strong:rgba(247,249,250,.28);
+  --wash:rgba(237,195,196,.05);
+  --font-sans:'General Sans','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-display:'Lora',Georgia,serif;
+  --radius-cards:19.2px; --radius-pills:1584px; --radius-buttons:8px; --radius-small:6px;
+  --page-max:1200px; --section-gap:120px; --card-pad:40px; --gap:16px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--color-near-black);color:var(--color-almost-white);font-family:var(--font-sans);
+  font-weight:400;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-lavender-mist);outline-offset:3px}
+.wrap{max-width:var(--page-max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:300;text-wrap:balance}
+p{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ============ Frosted nav ============ */
+.nav{position:sticky;top:0;z-index:20;background:rgba(51,50,72,.7);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-ash)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:500;letter-spacing:-.01em;text-decoration:none;color:inherit;white-space:nowrap}
+.brand small{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--color-steel);margin-left:8px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-almost-white);
+  text-decoration:none;padding:9px 12px;border-radius:var(--radius-small);border:1px solid transparent}
+.nav-links a[aria-current="page"]{border-color:var(--hairline-strong);background:rgba(247,249,250,.08)}
+
+/* ============ Buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;
+  border-radius:var(--radius-buttons);padding:16px 20px;background:var(--color-near-black);
+  border:1px solid var(--color-almost-white);color:var(--color-almost-white);font-size:16px;
+  transition:transform .15s var(--ease-out),background .2s}
+.btn:active{transform:scale(.97)}
+.btn-signal{background:var(--color-signal-violet);border-color:var(--color-signal-violet);color:var(--color-near-black);
+  font-weight:500;border-radius:var(--radius-pills);padding:20px 32px;box-shadow:0 0 40px rgba(175,80,255,.35)}
+.btn-ghost{background:var(--wash);border:0;border-radius:var(--radius-pills);padding:16px 28px}
+.btn-sm{padding:9px 15px;border-radius:var(--radius-small);background:rgba(247,249,250,.08);font-size:14px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ============ Stamped section heading ============ */
+.stamp{font-family:var(--font-mono);font-weight:400;text-transform:uppercase;color:var(--color-soft-white);
+  letter-spacing:.2em;line-height:.9;font-size:clamp(30px,9.5vw,74px);white-space:nowrap;overflow:hidden}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-steel)}
+.mono-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-steel)}
+.hairline{height:1px;background:var(--hairline);border:0}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:calc(100dvh - 60px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1;
+  background:
+   radial-gradient(120% 60% at 70% 105%, rgba(255,190,140,.55) 0%, rgba(225,120,190,.35) 22%, transparent 55%),
+   radial-gradient(90% 55% at 20% 95%, rgba(175,80,255,.45) 0%, transparent 60%),
+   radial-gradient(70% 50% at 85% 60%, rgba(225,189,255,.18) 0%, transparent 70%),
+   linear-gradient(180deg,#090909 0%,#14101f 40%,#2a1a3f 70%,#3b2350 100%);
+  background-size:cover;background-position:center}
+.sky.photo{background-image:linear-gradient(90deg,rgba(9,9,9,.75),rgba(9,9,9,.15)),var(--hero-photo)}
+.stars{position:absolute;inset:0;z-index:-1;opacity:.7;background-image:
+  radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 12%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 88% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 36%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 6% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 4%,#fff 50%,transparent 51%)}
+.streak{position:absolute;z-index:-1;top:28%;left:-30%;width:28%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(247,249,250,.9));transform:rotate(-8deg);
+  animation:fly 9s linear infinite}
+.streak::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;
+  background:#fff;box-shadow:0 0 12px 3px rgba(225,189,255,.9)}
+@keyframes fly{0%{left:-30%;top:34%}100%{left:110%;top:14%}}
+.hero>.wrap{width:100%}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:72px 0}
+.hero-grid>*{min-width:0}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center}}
+.display-it{font-family:var(--font-display);font-style:italic;font-weight:400;letter-spacing:-.03em;line-height:.85;
+  font-size:clamp(72px,17vw,146px)}
+.display-sans{font-weight:400;letter-spacing:-.04em;line-height:1;font-size:clamp(40px,9vw,64px);margin:8px 0 4px}
+.display-it.sm{font-size:clamp(40px,9vw,64px)}
+.hero-sub{font-size:20px;font-weight:300;color:rgba(247,249,250,.78);max-width:34ch;margin-top:24px}
+
+/* ============ Boarding pass card ============ */
+.pass{position:relative;border-radius:var(--radius-cards);background:var(--wash);
+  border:1px solid var(--hairline-strong);padding:32px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pass-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;padding:20px 0;
+  border-top:1px solid var(--hairline);border-bottom:1px dashed var(--hairline-strong)}
+.route b{display:block;font-weight:400;font-size:28px;letter-spacing:-.02em}
+.route .to{text-align:right}
+.route .plane{font-family:var(--font-mono);color:var(--color-steel);padding-bottom:6px}
+.pass-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 0}
+.pass-meta div span{display:block}
+.pass-meta div span:not(.mono-label){font-size:18px;margin-top:2px}
+.barcode{display:block;width:100%;height:44px;opacity:.9}
+.pass .btn-signal{width:100%;margin-top:24px}
+.pass::before,.pass::after{content:"";position:absolute;top:calc(50% - 10px);width:20px;height:20px;border-radius:50%;
+  background:var(--color-near-black);border:1px solid var(--hairline-strong)}
+.pass::before{left:-11px;clip-path:inset(0 0 0 50%)} .pass::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.pass.no-notch::before,.pass.no-notch::after{display:none}
+
+/* ============ Sections ============ */
+section.block{padding:var(--section-gap) 0 0}
+.rows{margin-top:48px;border-top:1px solid var(--hairline)}
+.row{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-bottom:1px solid var(--hairline)}
+@media(min-width:760px){.row{grid-template-columns:180px 1fr}}
+.row .n{font-family:var(--font-mono);font-size:14px;letter-spacing:.2em;color:var(--color-steel)}
+.row p{font-size:18px;font-weight:300;max-width:56ch}
+.row p strong{font-weight:500}
+.cta-band{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:48px}
+
+/* ============ Itinerary (retos list) ============ */
+.page-head{padding:64px 0 40px}
+.page-head p{color:var(--color-steel);margin-top:16px;max-width:52ch}
+.progress{display:flex;gap:6px;margin-top:28px}
+.progress i{flex:1;height:2px;background:var(--hairline);border-radius:2px}
+.progress i.on{background:var(--color-almost-white)}
+.itin{position:relative;display:grid;gap:16px;padding-left:36px;padding-bottom:80px}
+.itin::before{content:"";position:absolute;left:9px;top:12px;bottom:92px;width:1px;background:var(--hairline-strong)}
+.stop{position:relative;display:block;text-decoration:none;color:inherit;border-radius:var(--radius-cards);
+  border:1px solid var(--hairline);padding:28px;overflow:hidden;transition:border-color .2s,transform .2s var(--ease-out)}
+.stop:hover{border-color:var(--hairline-strong)}
+.stop:active{transform:scale(.99)}
+.stop .node{position:absolute;left:-36px;top:30px;width:19px;height:19px;border-radius:50%;
+  background:var(--color-near-black);border:1px solid var(--color-almost-white)}
+.stop .ghost-n{position:absolute;right:16px;top:-14px;font-size:120px;font-weight:300;letter-spacing:-.04em;
+  color:rgba(247,249,250,.05);pointer-events:none;line-height:1}
+.stop h3{font-size:24px;font-weight:400;letter-spacing:-.01em;margin:10px 0 6px}
+.stop .meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--color-steel);font-size:14px}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  padding:5px 10px;border:1px solid var(--hairline-strong);border-radius:var(--radius-pills)}
+.stop.done .node{background:var(--color-almost-white)}
+.stop.done .node::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--color-near-black)}
+.stop.locked{opacity:.45;pointer-events:none}
+.stop.locked .node{border-style:dashed}
+.stop.current{border-color:var(--hairline-strong);background:var(--wash)}
+.stop.current .node{border-color:var(--color-lavender-mist);box-shadow:0 0 0 6px rgba(225,189,255,.12)}
+
+/* ============ Challenge ============ */
+.challenge{padding:48px 0 96px;display:grid;gap:40px}
+@media(min-width:900px){.challenge{grid-template-columns:1fr 360px;align-items:start}}
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--color-steel);text-decoration:none;font-size:14px;margin-top:32px}
+.q{font-size:clamp(26px,5.5vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.2;margin:20px 0 32px;max-width:24ch}
+.answer{display:flex;gap:12px;flex-wrap:wrap}
+.field{flex:1 1 220px;background:transparent;border:1px solid var(--hairline-strong);border-radius:var(--radius-buttons);
+  padding:16px;font-size:18px;color:var(--color-almost-white)}
+.field::placeholder{color:var(--color-ash)}
+.field:focus{outline:none;border-color:var(--color-lavender-mist)}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;background:transparent;border:1px solid var(--hairline-strong);border-radius:var(--radius-buttons);
+  padding:18px 20px;font-size:18px;font-weight:300;cursor:pointer;display:flex;gap:16px;align-items:center}
+.opt span{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--color-steel)}
+.opt:hover{background:rgba(247,249,250,.04)}
+.feedback{min-height:24px;margin-top:16px;color:var(--color-steel)}
+.feedback.err{color:var(--color-lavender-mist)}
+.shake{animation:shake .4s var(--ease-out)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hint{margin-top:24px;border-top:1px solid var(--hairline);padding-top:20px;color:rgba(247,249,250,.78);font-weight:300}
+.side{border:1px solid var(--hairline);border-radius:var(--radius-cards);padding:28px;display:grid;gap:20px}
+.side .big{font-size:48px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.side .prize{font-size:28px;font-weight:400;letter-spacing:-.02em}
+
+/* QR scanner */
+.scanner{position:relative;border-radius:var(--radius-cards);overflow:hidden;border:1px solid var(--hairline-strong);
+  aspect-ratio:1/1;max-width:420px;background:#000;display:grid;place-items:center}
+.scanner video{width:100%;height:100%;object-fit:cover}
+.scanner .frame{position:absolute;inset:18%;border-radius:12px;box-shadow:0 0 0 9999px rgba(9,9,9,.45);
+  border:1px solid rgba(225,189,255,.9)}
+.scanner .scanline{position:absolute;left:18%;right:18%;height:1px;background:var(--color-lavender-mist);
+  box-shadow:0 0 12px var(--color-lavender-mist);animation:scan 2.2s ease-in-out infinite alternate;top:18%}
+@keyframes scan{to{top:82%}}
+.scanner .idle{padding:32px;text-align:center;color:var(--color-steel);display:grid;gap:16px;justify-items:center}
+.manual{margin-top:20px}
+.manual summary{cursor:pointer;color:var(--color-steel);font-size:14px}
+.manual .answer{margin-top:12px}
+
+/* ============ Celebration ============ */
+.celebrate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(60% 50% at 50% 45%,rgba(175,80,255,.32),rgba(9,9,9,.97) 70%),rgba(9,9,9,.9);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto;
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease-out)}
+.celebrate.show{opacity:1;pointer-events:auto}
+#confetti{position:fixed;inset:0;z-index:51;pointer-events:none}
+.celebrate .inner{position:relative;z-index:52;width:min(440px,100%);text-align:center}
+.celebrate .stamp-ok{display:inline-block;font-family:var(--font-mono);letter-spacing:.3em;font-size:14px;
+  border:1px solid var(--color-lavender-mist);color:var(--color-lavender-mist);padding:8px 14px;border-radius:4px;
+  transform:rotate(-6deg) scale(2.4);opacity:0}
+.celebrate.show .stamp-ok{animation:stampIn .5s .15s var(--ease-out) forwards}
+@keyframes stampIn{to{transform:rotate(-6deg) scale(1);opacity:1}}
+.celebrate h2{font-family:var(--font-display);font-style:italic;font-size:clamp(48px,13vw,88px);letter-spacing:-.03em;line-height:.9;margin:24px 0 8px}
+.celebrate .ticket{margin:28px 0;text-align:left;transform:translateY(30px);opacity:0}
+.celebrate.show .ticket{animation:rise .6s .45s var(--ease-out) forwards}
+@keyframes rise{to{transform:none;opacity:1}}
+.celebrate .actions{display:grid;gap:12px}
+.celebrate .ticket .pass{background-color:var(--color-near-black)}
+
+/* ============ Bonos ============ */
+.summary{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.summary div{padding:24px 0}
+.summary div+div{padding-left:20px;border-left:1px solid var(--hairline)}
+.summary b{display:block;font-weight:300;font-size:clamp(22px,5vw,40px);letter-spacing:-.03em;margin-top:6px}
+.vouchers{display:grid;gap:20px;margin-top:40px}
+@media(min-width:760px){.vouchers{grid-template-columns:repeat(2,1fr)}}
+.voucher .amount{font-size:clamp(40px,10vw,56px);font-weight:300;letter-spacing:-.04em;line-height:1;margin:12px 0 4px}
+.voucher .amount small{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--color-steel);margin-left:6px}
+.voucher.redeemed{opacity:.5}
+.voucher.redeemed .amount{text-decoration:line-through;text-decoration-thickness:1px}
+.voucher.featured{background:radial-gradient(120% 120% at 100% 0%,rgba(175,80,255,.55),rgba(175,80,255,.08) 60%),var(--wash)}
+.voucher.empty{border-style:dashed;display:grid;place-items:center;min-height:220px;color:var(--color-steel);text-align:center}
+.confirm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+table.records{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.records th{text-align:left;font-weight:400;padding:12px 0;border-bottom:1px solid var(--hairline-strong)}
+.records td{padding:16px 0;border-bottom:1px solid var(--hairline);font-weight:300}
+.records td.num,.records th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ============ Footer ============ */
+footer{margin-top:var(--section-gap);border-top:1px solid var(--hairline)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding:28px 24px;font-size:14px;color:rgba(247,249,250,.8);flex-wrap:wrap}
+footer .coords{font-variant-numeric:tabular-nums}
+
+/* ============ Organizer ============ */
+.qr-grid{display:grid;gap:20px;margin:40px 0}
+@media(min-width:760px){.qr-grid{grid-template-columns:repeat(2,1fr)}}
+.qr-card{background:#fff;color:#090909;border-radius:var(--radius-cards);padding:28px;text-align:center}
+.qr-card svg{width:220px;height:220px}
+.qr-card code{font-family:var(--font-mono);font-size:14px;letter-spacing:.1em}
+
+.view{animation:viewIn .4s var(--ease-out)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .streak{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#/">Vuelo 24·12<small>NAVIDAD</small></a>
+    <div class="nav-links">
+      <a href="#/retos" data-nav="retos">Retos</a>
+      <a href="#/bonos" data-nav="bonos">Bonos</a>
+    </div>
+  </div>
+</nav>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <span>+&nbsp;&nbsp;Vuelo directo&nbsp;&nbsp;·&nbsp;&nbsp;Casa → Sorpresa</span>
+    <span class="coords" id="coords">4.7110° N, 74.0721° W&nbsp;&nbsp;♥</span>
+  </div>
+</footer>
+
+<div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="cel-title">
+  <div class="inner" id="cel-inner"></div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — edita aquí los retos, respuestas y bonos.
+   type: "texto" | "opciones" | "qr"
+   answers: respuestas aceptadas (no importan mayúsculas ni tildes)
+   Para "qr": answers = texto que contiene el QR impreso (ver #organizador)
+   ===================================================================== */
+const CONFIG = {
+  pasajera: "Mi amor",            // nombre en el pase de abordar
+  destino: "Sorpresa",
+  heroPhoto: "",                   // opcional: ruta a una foto, ej. "foto.jpg"
+  retos: [
+    { id:"r1", title:"El reloj del árbol", type:"texto",
+      prompt:"Tengo agujas pero no coso, tengo números pero no soy teléfono. ¿Qué soy?",
+      answers:["reloj","un reloj","el reloj"], hint:"Lo miras cada mañana para no llegar tarde.",
+      bono:50000, bonoNote:"Para un café y algo dulce" },
+    { id:"r2", title:"Nuestra primera cita", type:"opciones",
+      prompt:"¿Dónde fue nuestra primera cita?",
+      options:["En un café","En el cine","En un parque","En un restaurante"], answers:["En un café"],
+      hint:"Había olor a espresso…", bono:80000, bonoNote:"Para el libro que quieras" },
+    { id:"r3", title:"La pista escondida", type:"qr",
+      prompt:"Busca el QR donde duermen los calcetines y escanéalo.",
+      answers:["VN-QR-CALCETINES"], hint:"Revisa el cajón de arriba.",
+      bono:100000, bonoNote:"Para ropa nueva" },
+    { id:"r4", title:"El código del aniversario", type:"texto",
+      prompt:"Escribe el código de 4 dígitos: día y mes de nuestro aniversario (DDMM).",
+      answers:["1402"], hint:"Fue en el mes del amor.", bono:120000, bonoNote:"Para una cena para dos" },
+    { id:"r5", title:"Última escala", type:"qr",
+      prompt:"El último QR está donde guardamos los regalos. Encuéntralo.",
+      answers:["VN-QR-FINAL"], hint:"Arriba, muy arriba.", bono:150000, bonoNote:"Para el gran antojo del año" },
+  ]
+};
+
+/* ============ Estado (localStorage) ============ */
+const KEY = "vuelo-2412-v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {retos:{}} } catch { return {retos:{}} } };
+let state = load();
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const rs = id => (state.retos[id] ||= {attempts:0});
+
+const cop = n => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim().replace(/\s+/g," ");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = i => String(i+1).padStart(2,"0");
+const total = CONFIG.retos.reduce((a,r)=>a+r.bono,0);
+const solved = r => !!state.retos[r.id]?.solvedAt;
+const unlocked = i => i===0 || solved(CONFIG.retos[i-1]);
+const typeLabel = {texto:"Acertijo", opciones:"Trivia", qr:"Escanea QR"};
+const voucherCode = r => "VN-" + r.id.toUpperCase() + "-" + (Math.abs([...r.id+r.bono].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%9000+1000);
+
+function barcode(seed, h=44){
+  let x=0, bars="", s=[...seed].reduce((a,c)=>a+c.charCodeAt(0),0);
+  for(let i=0;i<64 && x<300;i++){ s=(s*9301+49297)%233280; const w=1+Math.floor(s/233280*3); if(i%2===0) bars+=`<rect x="${x}" y="0" width="${w}" height="${h}"/>`; x+=w+1; }
+  return `<svg class="barcode" viewBox="0 0 ${x} ${h}" preserveAspectRatio="none" fill="#f7f9fa" aria-hidden="true">${bars}</svg>`;
+}
+
+/* ============ Router ============ */
+const app = document.getElementById("app");
+function route(){
+  stopScan();
+  document.getElementById("celebrate").classList.remove("show");
+  const h = location.hash || "#/";
+  const [, page, id] = h.split("/");
+  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===page) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  let html;
+  if (h.startsWith("#organizador")) html = viewOrganizer();
+  else if (page==="retos") html = viewList();
+  else if (page==="reto") html = viewChallenge(id);
+  else if (page==="bonos") html = viewBonos();
+  else html = viewLanding();
+  app.innerHTML = `<div class="view">${html}</div>`;
+  window.scrollTo({top:0});
+  bind(page, id);
+}
+addEventListener("hashchange", route);
+
+/* ============ Views ============ */
+function viewLanding(){
+  const done = CONFIG.retos.filter(solved).length;
+  const startHref = done===CONFIG.retos.length ? "#/bonos" : "#/retos";
+  const startLabel = done===0 ? "Empezar los retos" : done===CONFIG.retos.length ? "Ver mis bonos" : "Continuar el viaje";
+  return `
+  <section class="hero">
+    <div class="sky ${CONFIG.heroPhoto?'photo':''}" ${CONFIG.heroPhoto?`style="--hero-photo:url('${esc(CONFIG.heroPhoto)}')"`:""}></div>
+    <div class="stars"></div><div class="streak"></div>
+    <div class="wrap"><div class="hero-grid">
+      <div>
+        <p class="display-it">Feliz</p>
+        <h1 class="display-sans">Navidad, ${esc(CONFIG.pasajera)}</h1>
+        <p class="display-it sm">tu viaje empieza aquí</p>
+        <p class="hero-sub">${CONFIG.retos.length} retos, ${CONFIG.retos.length} premios. Cada reto que resuelvas te da un bono de compra para usar cuando quieras.</p>
+      </div>
+      <article class="pass" aria-label="Pase de abordar">
+        <div class="pass-top"><span class="label">✦ Pase de abordar</span><span class="mono-label">Vuelo 24·12</span></div>
+        <div class="route">
+          <div><span class="mono-label">Origen</span><b>Casa</b></div>
+          <div class="plane">→</div>
+          <div class="to"><span class="mono-label">Destino</span><b>${esc(CONFIG.destino)}</b></div>
+        </div>
+        <div class="pass-meta">
+          <div><span class="mono-label">Pasajera</span><span>${esc(CONFIG.pasajera)}</span></div>
+          <div><span class="mono-label">Escalas</span><span>${done}/${CONFIG.retos.length}</span></div>
+          <div><span class="mono-label">Premios</span><span>${cop(total).replace(/\s/g," ")}</span></div>
+        </div>
+        ${barcode("vuelo2412")}
+        <a class="btn btn-signal" href="${startHref}">${startLabel} →</a>
+      </article>
+    </div></div>
+  </section>
+  <section class="block"><div class="wrap">
+    <h2 class="stamp">Reglas</h2>
+    <div class="rows">
+      <div class="row"><span class="n">01</span><p>Cada reto es una <strong>escala</strong> del viaje. Se abren en orden: resuelve uno para desbloquear el siguiente.</p></div>
+      <div class="row"><span class="n">02</span><p>Cada reto resuelto te da un <strong>bono de compra en pesos</strong>. Quedan guardados en «Bonos» para redimirlos cuando quieras.</p></div>
+      <div class="row"><span class="n">03</span><p>Puedes intentar todas las veces que necesites, pero <strong>cada intento queda en tu récord</strong>. Después del tercer fallo aparece una pista.</p></div>
+      <div class="row"><span class="n">04</span><p>Algunas pistas están <strong>escondidas en la casa</strong> como un código QR. Cuando llegues a esas escalas, abre la cámara y escanéalo.</p></div>
+    </div>
+    <div class="cta-band">
+      <p class="label">Total en premios · ${cop(total)}</p>
+      <a class="btn" href="${startHref}">${startLabel}</a>
+    </div>
+  </div></section>`;
+}
+
+function viewList(){
+  const done = CONFIG.retos.filter(solved).length;
+  const currentIdx = CONFIG.retos.findIndex(r=>!solved(r));
+  return `<div class="wrap">
+    <header class="page-head">
+      <h1 class="stamp">Escalas</h1>
+      <p>${done} de ${CONFIG.retos.length} completadas. ${done===CONFIG.retos.length ? "¡Llegaste al destino!" : "La siguiente te está esperando."}</p>
+      <div class="progress" aria-hidden="true">${CONFIG.retos.map(r=>`<i class="${solved(r)?'on':''}"></i>`).join("")}</div>
+    </header>
+    <div class="itin">
+      ${CONFIG.retos.map((r,i)=>{
+        const s = state.retos[r.id]||{attempts:0};
+        const cls = solved(r) ? "done" : !unlocked(i) ? "locked" : i===currentIdx ? "current" : "";
+        const status = solved(r) ? `Completado en ${s.attempts} ${s.attempts===1?"intento":"intentos"}` : !unlocked(i) ? "Bloqueado" : s.attempts ? `${s.attempts} ${s.attempts===1?"intento":"intentos"} hasta ahora` : "Disponible";
+        return `<a class="stop ${cls}" href="#/reto/${r.id}" ${!unlocked(i)?'aria-disabled="true" tabindex="-1"':""}>
+          <span class="node"></span><span class="ghost-n">${pad(i)}</span>
+          <span class="tag">${typeLabel[r.type]}</span>
+          <h3>${!unlocked(i) ? "Escala "+pad(i) : esc(r.title)}</h3>
+          <div class="meta"><span>${status}</span><span>Premio · ${cop(r.bono)}</span></div>
+        </a>`;}).join("")}
+    </div></div>`;
+}
+
+function viewChallenge(id){
+  const i = CONFIG.retos.findIndex(r=>r.id===id);
+  const r = CONFIG.retos[i];
+  if (!r || !unlocked(i)) { setTimeout(()=>location.hash="#/retos"); return ""; }
+  const s = rs(r.id);
+  let input = "";
+  if (solved(r)) input = `<p class="label">Ya resolviste esta escala ✓</p><div class="cta-band" style="margin-top:20px"><a class="btn" href="#/bonos">Ver bono</a></div>`;
+  else if (r.type==="opciones") input = `<div class="opts" id="opts">${r.options.map((o,k)=>`<button class="opt" data-v="${esc(o)}"><span>${String.fromCharCode(65+k)}</span>${esc(o)}</button>`).join("")}</div>`;
+  else if (r.type==="qr") input = `
+    <div class="scanner" id="scanner"><div class="idle"><p>Encuentra el QR y apunta la cámara hacia él.</p><button class="btn btn-ghost" id="cam">Abrir cámara</button></div></div>
+    <details class="manual"><summary>¿La cámara no funciona? Escribe el código del QR</summary>
+      <form class="answer" id="form"><input class="field" id="ans" autocomplete="off" placeholder="Código del QR"><button class="btn">Validar</button></form></details>`;
+  else input = `<form class="answer" id="form"><label class="sr" for="ans">Tu respuesta</label><input class="field" id="ans" autocomplete="off" autocapitalize="off" placeholder="Tu respuesta"><button class="btn">Responder</button></form>`;
+  return `<div class="wrap">
+    <a class="back" href="#/retos">← Escalas</a>
+    <div class="challenge">
+      <div id="card">
+        <div style="display:flex;gap:12px;align-items:center"><span class="mono-label">Escala ${pad(i)}</span><span class="tag">${typeLabel[r.type]}</span></div>
+        <h1 class="q">${esc(r.prompt)}</h1>
+        ${input}
+        <p class="feedback" id="fb" aria-live="polite"></p>
+        <div id="hint">${s.attempts>=3 && r.hint && !solved(r) ? hintHTML(r) : ""}</div>
+      </div>
+      <aside class="side">
+        <div><span class="mono-label">Intentos</span><div class="big" id="att">${s.attempts}</div></div>
+        <hr class="hairline">
+        <div><span class="mono-label">Premio de esta escala</span><div class="prize">${cop(r.bono)}</div><p class="label" style="margin-top:6px;text-transform:none;letter-spacing:0">${esc(r.bonoNote||"")}</p></div>
+      </aside>
+    </div></div>`;
+}
+const hintHTML = r => `<div class="hint"><span class="mono-label">Pista</span><p style="margin-top:6px">${esc(r.hint)}</p></div>`;
+
+function viewBonos(){
+  const won = CONFIG.retos.filter(solved);
+  const earned = won.reduce((a,r)=>a+r.bono,0);
+  const redeemed = won.filter(r=>state.retos[r.id].redeemedAt).reduce((a,r)=>a+r.bono,0);
+  const best = won.length ? Math.min(...won.map(r=>state.retos[r.id].attempts)) : null;
+  return `<div class="wrap">
+    <header class="page-head"><h1 class="stamp">Bonos</h1>
+      <p>Tus premios quedan aquí. Muéstrale el bono a tu Santa favorito para redimirlo.</p></header>
+    <div class="summary">
+      <div><span class="mono-label">Ganado</span><b>${cop(earned)}</b></div>
+      <div><span class="mono-label">Disponible</span><b>${cop(earned-redeemed)}</b></div>
+      <div><span class="mono-label">Por ganar</span><b>${cop(total-earned)}</b></div>
+    </div>
+    <div class="vouchers">
+      ${won.map((r,k)=>voucherHTML(r, k===won.length-1 && !state.retos[r.id].redeemedAt)).join("")}
+      ${won.length<CONFIG.retos.length ? `<a class="pass no-notch voucher empty" href="#/retos" style="text-decoration:none"><div><p class="mono-label">${CONFIG.retos.length-won.length} bonos bloqueados</p><p style="margin-top:8px;color:var(--color-almost-white)">Resuelve la siguiente escala →</p></div></a>`:""}
+    </div>
+    <h2 class="stamp" style="margin-top:var(--section-gap)">Récords</h2>
+    <table class="records">
+      <thead><tr><th>Escala</th><th class="num">Intentos</th><th class="num">Estado</th></tr></thead>
+      <tbody>${CONFIG.retos.map((r,i)=>{const s=state.retos[r.id]||{attempts:0};
+        return `<tr><td><span class="mono-label">${pad(i)}</span>&nbsp;&nbsp;${unlocked(i)?esc(r.title):"Bloqueado"}</td>
+        <td class="num">${s.attempts||"—"}${solved(r)&&s.attempts===best?" ★":""}</td>
+        <td class="num">${solved(r)?"✓":unlocked(i)?"En curso":"—"}</td></tr>`}).join("")}</tbody>
+    </table>
+    <p class="label" style="margin-top:16px;text-transform:none;letter-spacing:0">★ tu mejor récord (menos intentos).</p>
+  </div>`;
+}
+function voucherHTML(r, featured){
+  const s = state.retos[r.id];
+  const i = CONFIG.retos.indexOf(r);
+  return `<article class="pass voucher ${s.redeemedAt?'redeemed':''} ${featured?'featured':''}" data-id="${r.id}">
+    <div class="pass-top"><span class="label">✦ Bono ${pad(i)}</span><span class="mono-label">${s.redeemedAt?"Redimido":"Válido"}</span></div>
+    <div class="amount">${cop(r.bono).replace("COP","").trim()}<small>COP</small></div>
+    <p style="font-weight:300;color:rgba(247,249,250,.8)">${esc(r.bonoNote||r.title)}</p>
+    <div class="pass-meta" style="grid-template-columns:1fr 1fr">
+      <div><span class="mono-label">Código</span><span style="font-family:var(--font-mono);font-size:14px">${voucherCode(r)}</span></div>
+      <div><span class="mono-label">Intentos</span><span>${s.attempts}</span></div>
+    </div>
+    ${barcode(voucherCode(r),36)}
+    <div class="confirm-row">${s.redeemedAt ? `<span class="label">Redimido el ${new Date(s.redeemedAt).toLocaleDateString("es-CO")}</span>` : `<button class="btn btn-sm" data-redeem="${r.id}">Redimir bono</button>`}</div>
+  </article>`;
+}
+
+function viewOrganizer(){
+  const qrs = CONFIG.retos.filter(r=>r.type==="qr");
+  setTimeout(()=>loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js").then(()=>{
+    document.querySelectorAll("[data-qr]").forEach(el=>{ const q=qrcode(0,"M"); q.addData(el.dataset.qr); q.make(); el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true}); });
+  }).catch(()=>{document.querySelectorAll("[data-qr]").forEach(el=>el.textContent="No se pudo cargar el generador de QR (sin internet).")}));
+  return `<div class="wrap"><header class="page-head"><h1 class="stamp">Organizador</h1>
+    <p>Imprime estos QR y escóndelos. Esta página no aparece en el menú: ábrela con <code>#organizador</code>.</p></header>
+    <div class="qr-grid">${qrs.map(r=>`<div class="qr-card"><div data-qr="${esc(r.answers[0])}"></div><p style="margin-top:12px"><b>${esc(r.title)}</b></p><code>${esc(r.answers[0])}</code></div>`).join("")}</div>
+    <button class="btn" id="reset">Reiniciar todo el progreso</button>
+  </div>`;
+}
+
+/* ============ Interacción ============ */
+function bind(page, id){
+  if (location.hash.startsWith("#organizador")) {
+    document.getElementById("reset").onclick = e => {
+      if (e.target.dataset.sure){ state={retos:{}}; save(); location.hash="#/"; }
+      else { e.target.dataset.sure=1; e.target.textContent="¿Seguro? Toca otra vez para borrar"; }
+    };
+    return;
+  }
+  if (page==="bonos"){
+    app.querySelectorAll("[data-redeem]").forEach(b=>b.onclick=()=>{
+      const row=b.parentElement;
+      row.innerHTML=`<span class="label" style="margin-right:auto">¿Lo usaste ya?</span><button class="btn btn-sm" data-yes>Sí, redimir</button><button class="btn btn-sm" data-no>Cancelar</button>`;
+      row.querySelector("[data-no]").onclick=route;
+      row.querySelector("[data-yes]").onclick=()=>{ rs(b.dataset.redeem).redeemedAt=Date.now(); save(); route(); };
+    });
+  }
+  if (page!=="reto") return;
+  const r = CONFIG.retos.find(x=>x.id===id); if(!r || solved(r)) return;
+  const form = document.getElementById("form");
+  if (form) form.onsubmit = e => { e.preventDefault(); const v=document.getElementById("ans").value; if(v.trim()) check(r,v); };
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(r,b.dataset.v));
+  const cam = document.getElementById("cam");
+  if (cam) cam.onclick = () => startScan(r);
+}
+
+function check(r, value){
+  const s = rs(r.id);
+  s.attempts++; save();
+  document.getElementById("att").textContent = s.attempts;
+  const ok = r.answers.some(a=>norm(a)===norm(value));
+  const fb = document.getElementById("fb");
+  if (ok){ s.solvedAt=Date.now(); save(); stopScan(); celebrate(r); return; }
+  fb.className="feedback err";
+  fb.textContent = r.type==="qr" ? "Ese QR no es el de esta escala. Sigue buscando." : ["Casi… intenta otra vez.","Mmm, no es esa.","Respira y vuelve a intentar."][s.attempts%3];
+  const card=document.getElementById("card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  if (navigator.vibrate) navigator.vibrate(60);
+  if (s.attempts>=3 && r.hint) document.getElementById("hint").innerHTML = hintHTML(r);
+  const ans=document.getElementById("ans"); if(ans && r.type!=="qr"){ ans.select(); }
+}
+
+/* ============ Cámara / QR ============ */
+let stream=null, rafId=null;
+function loadScript(src){ return new Promise((res,rej)=>{ if(document.querySelector(`script[src="${src}"]`)) return res(); const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+function stopScan(){ if(rafId) cancelAnimationFrame(rafId); rafId=null; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+async function startScan(r){
+  const box = document.getElementById("scanner");
+  const fb = document.getElementById("fb");
+  if (!navigator.mediaDevices?.getUserMedia){ fb.className="feedback err"; fb.textContent="Este navegador no permite usar la cámara aquí (necesita https). Usa el código manual."; document.querySelector(".manual").open=true; return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}); }
+  catch(e){ fb.className="feedback err"; fb.textContent="No pude abrir la cámara. Revisa el permiso o escribe el código manualmente."; document.querySelector(".manual").open=true; return; }
+  box.innerHTML = `<video playsinline muted autoplay></video><div class="frame"></div><div class="scanline"></div>`;
+  const video = box.querySelector("video"); video.srcObject = stream; await video.play().catch(()=>{});
+  fb.className="feedback"; fb.textContent="Buscando el QR…";
+  let detector=null;
+  if ("BarcodeDetector" in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes("qr_code")) detector=new BarcodeDetector({formats:["qr_code"]}); }catch{} }
+  if (!detector) await loadScript("https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js").catch(()=>{});
+  const canvas=document.createElement("canvas"), ctx=canvas.getContext("2d",{willReadFrequently:true});
+  let last="", lastT=0, busy=false;
+  const tick = async (t) => {
+    if (!stream) return;
+    rafId = requestAnimationFrame(tick);
+    if (busy || t-lastT<180 || video.readyState<2) return;
+    lastT=t; busy=true;
+    let text=null;
+    try{
+      if (detector){ const codes=await detector.detect(video); text=codes[0]?.rawValue||null; }
+      else if (window.jsQR){ const w=video.videoWidth, h=video.videoHeight; canvas.width=w; canvas.height=h; ctx.drawImage(video,0,0,w,h); text=jsQR(ctx.getImageData(0,0,w,h).data,w,h)?.data||null; }
+    }catch{}
+    busy=false;
+    if (text && text!==last){ last=text; check(r,text); setTimeout(()=>last="",2500); }
+  };
+  rafId=requestAnimationFrame(tick);
+}
+
+/* ============ Celebración ============ */
+function celebrate(r){
+  const i = CONFIG.retos.indexOf(r), s = state.retos[r.id];
+  const next = CONFIG.retos[i+1];
+  const el = document.getElementById("celebrate");
+  document.getElementById("cel-inner").innerHTML = `
+    <span class="stamp-ok">APROBADO · ESCALA ${pad(i)}</span>
+    <h2 id="cel-title">¡Lo lograste!</h2>
+    <p style="color:rgba(247,249,250,.8)">En ${s.attempts} ${s.attempts===1?"intento":"intentos"}.</p>
+    <div class="ticket">${voucherHTML(r,true).replace(/<div class="confirm-row">[\s\S]*?<\/div>\s*<\/article>/,"</article>")}</div>
+    <div class="actions">
+      ${next ? `<a class="btn btn-signal" href="#/reto/${next.id}" data-close>Siguiente escala →</a>` : `<a class="btn btn-signal" href="#/bonos" data-close>Ver todos mis bonos →</a>`}
+      <a class="btn btn-ghost" href="#/bonos" data-close>Ver mis bonos</a>
+    </div>`;
+  el.classList.add("show");
+  el.querySelectorAll("[data-close]").forEach(a=>a.addEventListener("click",()=>el.classList.remove("show")));
+  el.querySelector("a").focus({preventScroll:true});
+  if (navigator.vibrate) navigator.vibrate([40,60,40,60,120]);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) confetti();
+}
+function confetti(){
+  const c=document.getElementById("confetti"), x=c.getContext("2d"), dpr=Math.min(devicePixelRatio||1,2);
+  c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.scale(dpr,dpr);
+  const colors=["#af50ff","#e1bdff","#f7f9fa"];
+  const P=Array.from({length:170},()=>({x:innerWidth/2,y:innerHeight*.42,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,
+    w:4+Math.random()*6,h:8+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:colors[Math.random()*3|0],star:Math.random()<.15}));
+  const t0=performance.now();
+  (function f(t){
+    const k=(t-t0)/1000; x.clearRect(0,0,innerWidth,innerHeight);
+    P.forEach(p=>{ p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+      x.save(); x.globalAlpha=Math.max(0,1-k/3.2); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c;
+      if(p.star){ x.beginPath(); for(let j=0;j<8;j++){const a=j*Math.PI/4, rr=j%2?2:6; x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);} x.fill(); }
+      else x.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      x.restore(); });
+    if(k<3.2) requestAnimationFrame(f); else x.clearRect(0,0,innerWidth,innerHeight);
+  })(t0);
+}
+
+route();
+</script>
+</body>
+</html>
