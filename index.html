@@ -7,242 +7,277 @@
 <title>Vuelo 24·12 — Retos de Navidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
 <style>
-/* ============ Tokens (DESIGN.md · dope.security style) ============ */
+/* =====================================================================
+   v2 · Navidad viva y sobria
+   Base: DESIGN.md (dope.security) · Paleta y componentes: Stitch V2
+   ===================================================================== */
 :root{
-  --color-near-black:#090909; --color-almost-white:#f7f9fa; --color-soft-white:#f0f0f0;
-  --color-steel:#828384; --color-graphite:#474747; --color-iron:#423738; --color-ash:#6b6b6b;
-  --color-signal-violet:#af50ff; --color-lavender-mist:#e1bdff;
+  --canvas:#090909; --text:#f7f9fa; --muted:#8a8a8a; --divider:#474747; --divider-strong:#6b6b6b;
+  --red:#ff2e4d; --red-hover:#ff4d67;      /* acción principal (máx. 1–2 por pantalla) */
+  --emerald:#14d07a;                       /* solo éxito: completado, progreso, válido */
+  --gold:#ffc94a;                          /* solo destellos: ✦ ★ sellos, estela */
+  --pink:#ffb3c0;                          /* foco y errores */
   --hairline:rgba(247,249,250,.16); --hairline-strong:rgba(247,249,250,.28);
-  --wash:rgba(237,195,196,.05);
   --font-sans:'General Sans','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --font-display:'Lora',Georgia,serif;
-  --radius-cards:19.2px; --radius-pills:1584px; --radius-buttons:8px; --radius-small:6px;
-  --page-max:1200px; --section-gap:120px; --card-pad:40px; --gap:16px;
-  --ease-out:cubic-bezier(.22,1,.36,1);
+  --r-card:19.2px; --r-btn:8px; --r-small:6px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-beacon:cubic-bezier(.2,0,0,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--color-near-black);color:var(--color-almost-white);font-family:var(--font-sans);
-  font-weight:400;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100dvh}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--canvas);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100dvh}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--color-lavender-mist);outline-offset:3px}
-.wrap{max-width:var(--page-max);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 24px}
+@media(min-width:900px){.wrap.wide{max-width:1120px}}
 h1,h2,h3{font-weight:300;text-wrap:balance}
 p{text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ico{width:1em;height:1em;flex:none;vertical-align:-.125em}
 
-/* ============ Frosted nav ============ */
-.nav{position:sticky;top:0;z-index:20;background:rgba(51,50,72,.7);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-ash)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.brand{font-weight:500;letter-spacing:-.01em;text-decoration:none;color:inherit;white-space:nowrap}
-.brand small{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--color-steel);margin-left:8px}
+/* ---------- Tipos ---------- */
+.stamp{font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.2em;line-height:1;
+  font-size:clamp(30px,9vw,48px);white-space:nowrap}
+.micro{font-family:var(--font-mono);font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.micro.on{color:var(--text)} .micro.ok{color:var(--emerald)} .micro.gold{color:var(--gold)}
+.lead{color:var(--muted);margin-top:12px;max-width:44ch}
+.it{font-family:var(--font-display);font-style:italic;font-weight:400;letter-spacing:-.03em}
+.num{font-variant-numeric:tabular-nums}
+.money{white-space:nowrap}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:rgba(24,24,27,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--divider-strong)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{font-weight:400;text-decoration:none;white-space:nowrap;font-size:18px;letter-spacing:-.01em}
+.brand small{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;color:var(--muted);margin-left:6px}
 .nav-links{display:flex;gap:4px}
-.nav-links a{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-almost-white);
-  text-decoration:none;padding:9px 12px;border-radius:var(--radius-small);border:1px solid transparent}
-.nav-links a[aria-current="page"]{border-color:var(--hairline-strong);background:rgba(247,249,250,.08)}
+.nav-links a{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-decoration:none;padding:7px 10px;
+  border-radius:var(--r-btn);border:1px solid transparent}
+.nav-links a[aria-current="page"]{border-color:var(--divider-strong)}
+.nav .crumb{display:inline-flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-decoration:none}
 
-/* ============ Buttons ============ */
+/* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;
-  border-radius:var(--radius-buttons);padding:16px 20px;background:var(--color-near-black);
-  border:1px solid var(--color-almost-white);color:var(--color-almost-white);font-size:16px;
-  transition:transform .15s var(--ease-out),background .2s}
-.btn:active{transform:scale(.97)}
-.btn-signal{background:var(--color-signal-violet);border-color:var(--color-signal-violet);color:var(--color-near-black);
-  font-weight:500;border-radius:var(--radius-pills);padding:20px 32px;box-shadow:0 0 40px rgba(175,80,255,.35)}
-.btn-ghost{background:var(--wash);border:0;border-radius:var(--radius-pills);padding:16px 28px}
-.btn-sm{padding:9px 15px;border-radius:var(--radius-small);background:rgba(247,249,250,.08);font-size:14px}
+  border-radius:var(--r-btn);padding:14px 20px;background:var(--canvas);border:1px solid var(--text);font-size:15px;font-weight:400;
+  transition:transform .12s ease-out,background .18s var(--ease-beacon),border-color .18s}
+.btn:active{transform:scale(.98)}
+.btn.block{width:100%}
+.btn-red{background:var(--red);border-color:var(--red);color:var(--canvas);font-weight:500;border-radius:999px;padding:17px 24px;
+  box-shadow:0 0 28px rgba(255,46,77,.45),0 0 2px rgba(255,46,77,.8)}
+.btn-red:hover{background:var(--red-hover)}
+.btn-glass{background:rgba(247,249,250,.05);border-color:rgba(247,249,250,.25);border-radius:999px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:var(--r-small);background:rgba(247,249,250,.06)}
+.btn-solid{background:var(--text);color:var(--canvas);border-color:var(--text);font-weight:500}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--muted)}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 
-/* ============ Stamped section heading ============ */
-.stamp{font-family:var(--font-mono);font-weight:400;text-transform:uppercase;color:var(--color-soft-white);
-  letter-spacing:.2em;line-height:.9;font-size:clamp(30px,9.5vw,74px);white-space:nowrap;overflow:hidden}
-.label{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-steel)}
-.mono-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-steel)}
-.hairline{height:1px;background:var(--hairline);border:0}
+/* ---------- Tarjeta pase de abordar ---------- */
+.card{position:relative;border:1px solid rgba(247,249,250,.2);border-radius:var(--r-card);background:rgba(9,9,9,.85);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:24px;overflow:hidden}
+.card.flat{background:var(--canvas);backdrop-filter:none;-webkit-backdrop-filter:none}
+.tear{position:relative;height:0;border-top:1px dashed var(--hairline-strong);margin:24px -24px}
+.tear::before,.tear::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;
+  background:var(--canvas);border:1px solid rgba(247,249,250,.2)}
+.tear::before{left:-12px} .tear::after{right:-12px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid3>div:last-child{text-align:right}
+.val{display:block;font-size:17px;margin-top:4px}
+.bar-row{display:flex;align-items:center;gap:16px}
+.barcode{flex:1;height:34px;display:block}
+.tag{display:inline-block;font-family:var(--font-mono);font-weight:500;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  padding:4px 9px;border:1px solid var(--hairline-strong);border-radius:999px}
+.sparkle{color:var(--gold)}
 
-/* ============ Hero ============ */
-.hero{position:relative;min-height:calc(100dvh - 60px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
-.sky{position:absolute;inset:0;z-index:-1;
-  background:
-   radial-gradient(120% 60% at 70% 105%, rgba(255,190,140,.55) 0%, rgba(225,120,190,.35) 22%, transparent 55%),
-   radial-gradient(90% 55% at 20% 95%, rgba(175,80,255,.45) 0%, transparent 60%),
-   radial-gradient(70% 50% at 85% 60%, rgba(225,189,255,.18) 0%, transparent 70%),
-   linear-gradient(180deg,#090909 0%,#14101f 40%,#2a1a3f 70%,#3b2350 100%);
-  background-size:cover;background-position:center}
-.sky.photo{background-image:linear-gradient(90deg,rgba(9,9,9,.75),rgba(9,9,9,.15)),var(--hero-photo)}
-.stars{position:absolute;inset:0;z-index:-1;opacity:.7;background-image:
-  radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#fff 50%,transparent 51%),
-  radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 12%,#fff 50%,transparent 51%),
-  radial-gradient(1px 1px at 88% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 36%,#fff 50%,transparent 51%),
-  radial-gradient(1.5px 1.5px at 6% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 4%,#fff 50%,transparent 51%)}
-.streak{position:absolute;z-index:-1;top:28%;left:-30%;width:28%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(247,249,250,.9));transform:rotate(-8deg);
-  animation:fly 9s linear infinite}
-.streak::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;
-  background:#fff;box-shadow:0 0 12px 3px rgba(225,189,255,.9)}
-@keyframes fly{0%{left:-30%;top:34%}100%{left:110%;top:14%}}
-.hero>.wrap{width:100%}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:72px 0}
-.hero-grid>*{min-width:0}
-@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center}}
-.display-it{font-family:var(--font-display);font-style:italic;font-weight:400;letter-spacing:-.03em;line-height:.85;
-  font-size:clamp(72px,17vw,146px)}
-.display-sans{font-weight:400;letter-spacing:-.04em;line-height:1;font-size:clamp(40px,9vw,64px);margin:8px 0 4px}
-.display-it.sm{font-size:clamp(40px,9vw,64px)}
-.hero-sub{font-size:20px;font-weight:300;color:rgba(247,249,250,.78);max-width:34ch;margin-top:24px}
-
-/* ============ Boarding pass card ============ */
-.pass{position:relative;border-radius:var(--radius-cards);background:var(--wash);
-  border:1px solid var(--hairline-strong);padding:32px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pass-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;padding:20px 0;
-  border-top:1px solid var(--hairline);border-bottom:1px dashed var(--hairline-strong)}
-.route b{display:block;font-weight:400;font-size:28px;letter-spacing:-.02em}
+/* ---------- Hero con luces bokeh ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:56px 0 40px}
+.bokeh{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.bokeh i{position:absolute;border-radius:50%;filter:blur(18px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.bokeh i.r{background:radial-gradient(circle,rgba(255,46,77,.9),rgba(255,46,77,0) 70%)}
+.bokeh i.g{background:radial-gradient(circle,rgba(20,208,122,.75),rgba(20,208,122,0) 70%)}
+.bokeh i.y{background:radial-gradient(circle,rgba(255,201,74,.85),rgba(255,201,74,0) 70%)}
+.bokeh i.sharp{filter:blur(4px);opacity:.5}
+@keyframes drift{to{transform:translate3d(10px,-14px,0) scale(1.06)}}
+.stars{position:absolute;inset:0;z-index:-1;opacity:.55;background-image:
+  radial-gradient(1px 1px at 18% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 6%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 72% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 8%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 30% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 62% 34%,#fff 50%,transparent 51%)}
+.streak{position:absolute;z-index:-1;top:20%;left:-35%;width:30%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,201,74,.95));
+  transform:rotate(-9deg);animation:fly 10s linear infinite}
+.streak::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff6dc;
+  box-shadow:0 0 12px 3px rgba(255,201,74,.9)}
+@keyframes fly{0%{left:-35%;top:24%}100%{left:110%;top:6%}}
+.hero .feliz{font-size:clamp(88px,26vw,146px);line-height:.85}
+.hero h1{font-size:clamp(36px,10vw,56px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.hero .sub{font-size:clamp(36px,10vw,56px);line-height:1.02;margin-top:2px}
+.hero .intro{font-size:18px;font-weight:300;color:rgba(247,249,250,.8);margin-top:20px;max-width:32ch}
+.hero .pass{margin-top:40px}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;margin:22px 0}
+.route b{display:block;font-weight:300;font-size:30px;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
 .route .to{text-align:right}
-.route .plane{font-family:var(--font-mono);color:var(--color-steel);padding-bottom:6px}
-.pass-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 0}
-.pass-meta div span{display:block}
-.pass-meta div span:not(.mono-label){font-size:18px;margin-top:2px}
-.barcode{display:block;width:100%;height:44px;opacity:.9}
-.pass .btn-signal{width:100%;margin-top:24px}
-.pass::before,.pass::after{content:"";position:absolute;top:calc(50% - 10px);width:20px;height:20px;border-radius:50%;
-  background:var(--color-near-black);border:1px solid var(--hairline-strong)}
-.pass::before{left:-11px;clip-path:inset(0 0 0 50%)} .pass::after{right:-11px;clip-path:inset(0 50% 0 0)}
-.pass.no-notch::before,.pass.no-notch::after{display:none}
+.route .arrow{color:var(--gold);font-size:22px;padding-bottom:4px}
+.divider{height:1px;background:var(--hairline);margin:0}
 
-/* ============ Sections ============ */
-section.block{padding:var(--section-gap) 0 0}
-.rows{margin-top:48px;border-top:1px solid var(--hairline)}
-.row{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-bottom:1px solid var(--hairline)}
-@media(min-width:760px){.row{grid-template-columns:180px 1fr}}
-.row .n{font-family:var(--font-mono);font-size:14px;letter-spacing:.2em;color:var(--color-steel)}
-.row p{font-size:18px;font-weight:300;max-width:56ch}
-.row p strong{font-weight:500}
-.cta-band{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:48px}
+/* ---------- Secciones ---------- */
+.section{padding:72px 0 0}
+.rules{margin-top:28px;border-top:1px solid var(--hairline)}
+.rule{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--hairline)}
+.rule .n{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;color:var(--muted);padding-top:4px}
+.rule p{font-size:17px;font-weight:300}
+.itinerary{margin-top:56px}
+.track{position:relative;display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hairline-strong)}
+.track .fill{position:absolute;left:0;top:50%;height:1px;background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.track .plane{position:relative;color:var(--gold);font-size:18px;background:var(--canvas);padding-right:6px;z-index:1}
+.track .dot{position:relative;z-index:1;width:11px;height:11px;border-radius:50%;background:var(--canvas);border:1px solid var(--text)}
+.track .dot.ok{background:var(--emerald);border-color:var(--emerald)}
+.track .dot.cur{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,46,77,.18)}
+.track-labels{display:flex;justify-content:space-between;padding-left:30px}
 
-/* ============ Itinerary (retos list) ============ */
-.page-head{padding:64px 0 40px}
-.page-head p{color:var(--color-steel);margin-top:16px;max-width:52ch}
-.progress{display:flex;gap:6px;margin-top:28px}
-.progress i{flex:1;height:2px;background:var(--hairline);border-radius:2px}
-.progress i.on{background:var(--color-almost-white)}
-.itin{position:relative;display:grid;gap:16px;padding-left:36px;padding-bottom:80px}
-.itin::before{content:"";position:absolute;left:9px;top:12px;bottom:92px;width:1px;background:var(--hairline-strong)}
-.stop{position:relative;display:block;text-decoration:none;color:inherit;border-radius:var(--radius-cards);
-  border:1px solid var(--hairline);padding:28px;overflow:hidden;transition:border-color .2s,transform .2s var(--ease-out)}
-.stop:hover{border-color:var(--hairline-strong)}
+/* ---------- Escalas ---------- */
+.head{padding:44px 0 28px}
+.progress{display:flex;gap:6px;margin-top:22px}
+.progress i{flex:1;height:2px;border-radius:2px;background:var(--hairline)}
+.progress i.on{background:var(--emerald);box-shadow:0 0 6px rgba(20,208,122,.6)}
+.itin{position:relative;display:grid;gap:16px;padding-left:40px}
+.itin::before{content:"";position:absolute;left:10px;top:28px;bottom:28px;width:1px;background:var(--hairline-strong)}
+.stop{position:relative;display:block;text-decoration:none;border:1px solid var(--hairline-strong);border-radius:var(--r-card);
+  padding:22px;transition:border-color .18s,transform .12s ease-out}
 .stop:active{transform:scale(.99)}
-.stop .node{position:absolute;left:-36px;top:30px;width:19px;height:19px;border-radius:50%;
-  background:var(--color-near-black);border:1px solid var(--color-almost-white)}
-.stop .ghost-n{position:absolute;right:16px;top:-14px;font-size:120px;font-weight:300;letter-spacing:-.04em;
-  color:rgba(247,249,250,.05);pointer-events:none;line-height:1}
-.stop h3{font-size:24px;font-weight:400;letter-spacing:-.01em;margin:10px 0 6px}
-.stop .meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--color-steel);font-size:14px}
-.tag{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  padding:5px 10px;border:1px solid var(--hairline-strong);border-radius:var(--radius-pills)}
-.stop.done .node{background:var(--color-almost-white)}
-.stop.done .node::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--color-near-black)}
-.stop.locked{opacity:.45;pointer-events:none}
-.stop.locked .node{border-style:dashed}
-.stop.current{border-color:var(--hairline-strong);background:var(--wash)}
-.stop.current .node{border-color:var(--color-lavender-mist);box-shadow:0 0 0 6px rgba(225,189,255,.12)}
+.stop .node{position:absolute;left:-40px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--canvas);border:1px dashed var(--divider-strong);color:var(--canvas)}
+.stop.done .node{background:var(--emerald);border:0}
+.stop.current{background:rgba(247,249,250,.04)}
+.stop.current .node{border:1.5px solid var(--pink);box-shadow:0 0 0 4px rgba(255,46,77,.18),0 0 14px rgba(255,46,77,.5)}
+.stop.current .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.stop.locked{opacity:.5;pointer-events:none}
+.stop .ghost{position:absolute;right:12px;bottom:-14px;font-size:84px;font-weight:300;letter-spacing:-.04em;line-height:1;color:rgba(247,249,250,.05);pointer-events:none}
+.stop h3{font-size:19px;font-weight:400;letter-spacing:-.01em;margin:12px 0 6px}
+.stop .meta{color:var(--muted);font-size:15px}
+.stop .btn{margin-top:16px;position:relative}
+.stop .lock{position:absolute;right:22px;top:24px;color:var(--muted)}
+.foot-sum{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--hairline);text-align:center}
 
-/* ============ Challenge ============ */
-.challenge{padding:48px 0 96px;display:grid;gap:40px}
-@media(min-width:900px){.challenge{grid-template-columns:1fr 360px;align-items:start}}
-.back{display:inline-flex;gap:8px;align-items:center;color:var(--color-steel);text-decoration:none;font-size:14px;margin-top:32px}
-.q{font-size:clamp(26px,5.5vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.2;margin:20px 0 32px;max-width:24ch}
-.answer{display:flex;gap:12px;flex-wrap:wrap}
-.field{flex:1 1 220px;background:transparent;border:1px solid var(--hairline-strong);border-radius:var(--radius-buttons);
-  padding:16px;font-size:18px;color:var(--color-almost-white)}
-.field::placeholder{color:var(--color-ash)}
-.field:focus{outline:none;border-color:var(--color-lavender-mist)}
-.opts{display:grid;gap:12px}
-.opt{text-align:left;background:transparent;border:1px solid var(--hairline-strong);border-radius:var(--radius-buttons);
-  padding:18px 20px;font-size:18px;font-weight:300;cursor:pointer;display:flex;gap:16px;align-items:center}
-.opt span{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--color-steel)}
-.opt:hover{background:rgba(247,249,250,.04)}
-.feedback{min-height:24px;margin-top:16px;color:var(--color-steel)}
-.feedback.err{color:var(--color-lavender-mist)}
-.shake{animation:shake .4s var(--ease-out)}
+/* ---------- Reto ---------- */
+.ch-head{padding:28px 0 22px}
+.ch-head .stamp{margin-top:14px}
+.ch-head .title{font-size:22px;font-weight:300;letter-spacing:-.01em;margin-top:6px}
+.instruction{font-size:17px;line-height:1.5;margin-top:10px}
+.field-lbl{display:block;margin-bottom:10px}
+.field{width:100%;background:var(--canvas);border:1px solid var(--hairline-strong);border-radius:var(--r-btn);padding:15px 16px;font-size:17px}
+.field::placeholder{color:#5c5c5c}
+.field:focus{outline:none;border-color:var(--pink)}
+.field.err{border-color:var(--pink)}
+.helper{margin-top:10px}
+.feedback{min-height:22px;margin-top:14px;font-size:15px}
+.feedback.err{color:var(--pink)} .feedback.ok{color:var(--emerald)}
+.stack{display:grid;gap:12px;margin-top:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:transparent;border:1px solid var(--hairline-strong);
+  border-radius:var(--r-btn);padding:16px 18px;font-size:17px;font-weight:300;cursor:pointer;transition:border-color .18s,background .18s}
+.opt .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--muted)}
+.opt .x{margin-left:auto;color:var(--pink)}
+.opt.wrong{border-color:var(--pink);background:rgba(255,179,192,.04)}
+.opt:hover{border-color:rgba(247,249,250,.5)}
+.shake{animation:shake .4s var(--ease)}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.hint{margin-top:24px;border-top:1px solid var(--hairline);padding-top:20px;color:rgba(247,249,250,.78);font-weight:300}
-.side{border:1px solid var(--hairline);border-radius:var(--radius-cards);padding:28px;display:grid;gap:20px}
-.side .big{font-size:48px;font-weight:300;letter-spacing:-.03em;line-height:1}
-.side .prize{font-size:28px;font-weight:400;letter-spacing:-.02em}
+.hint-card{margin-top:16px}
+.hint-card.locked p{color:var(--muted)}
+.hint-card.open{border-color:rgba(255,201,74,.45)}
+.hint-card.open p{color:var(--text)}
+.hint-card p{margin-top:10px;font-weight:300}
 
-/* QR scanner */
-.scanner{position:relative;border-radius:var(--radius-cards);overflow:hidden;border:1px solid var(--hairline-strong);
-  aspect-ratio:1/1;max-width:420px;background:#000;display:grid;place-items:center}
+/* QR */
+.scanner{position:relative;margin-top:4px;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--hairline-strong);aspect-ratio:1/1;background:#000;display:grid;place-items:center}
 .scanner video{width:100%;height:100%;object-fit:cover}
-.scanner .frame{position:absolute;inset:18%;border-radius:12px;box-shadow:0 0 0 9999px rgba(9,9,9,.45);
-  border:1px solid rgba(225,189,255,.9)}
-.scanner .scanline{position:absolute;left:18%;right:18%;height:1px;background:var(--color-lavender-mist);
-  box-shadow:0 0 12px var(--color-lavender-mist);animation:scan 2.2s ease-in-out infinite alternate;top:18%}
+.scanner .frame{position:absolute;inset:18%;border-radius:10px;box-shadow:0 0 0 9999px rgba(9,9,9,.45)}
+.scanner .frame b{position:absolute;width:22px;height:22px;border-color:var(--pink);border-style:solid;border-width:0}
+.scanner .frame b:nth-child(1){left:-1px;top:-1px;border-left-width:2px;border-top-width:2px;border-top-left-radius:10px}
+.scanner .frame b:nth-child(2){right:-1px;top:-1px;border-right-width:2px;border-top-width:2px;border-top-right-radius:10px}
+.scanner .frame b:nth-child(3){left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px;border-bottom-left-radius:10px}
+.scanner .frame b:nth-child(4){right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px;border-bottom-right-radius:10px}
+.scanner .line{position:absolute;left:18%;right:18%;top:18%;height:1px;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:scan 2.2s ease-in-out infinite alternate}
 @keyframes scan{to{top:82%}}
-.scanner .idle{padding:32px;text-align:center;color:var(--color-steel);display:grid;gap:16px;justify-items:center}
-.manual{margin-top:20px}
-.manual summary{cursor:pointer;color:var(--color-steel);font-size:14px}
-.manual .answer{margin-top:12px}
+.scanner .status{position:absolute;bottom:14px;left:0;right:0;text-align:center}
+.scanner .close{position:absolute;top:12px;right:12px}
 
-/* ============ Celebration ============ */
-.celebrate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(60% 50% at 50% 45%,rgba(175,80,255,.32),rgba(9,9,9,.97) 70%),rgba(9,9,9,.9);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto;
-  opacity:0;pointer-events:none;transition:opacity .35s var(--ease-out)}
+/* ---------- Celebración ---------- */
+.celebrate{position:fixed;inset:0;z-index:50;overflow-y:auto;padding:40px 24px;
+  background:radial-gradient(55% 40% at 50% 42%,rgba(255,46,77,.28),rgba(9,9,9,.98) 75%),rgba(9,9,9,.96);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
 .celebrate.show{opacity:1;pointer-events:auto}
 #confetti{position:fixed;inset:0;z-index:51;pointer-events:none}
-.celebrate .inner{position:relative;z-index:52;width:min(440px,100%);text-align:center}
-.celebrate .stamp-ok{display:inline-block;font-family:var(--font-mono);letter-spacing:.3em;font-size:14px;
-  border:1px solid var(--color-lavender-mist);color:var(--color-lavender-mist);padding:8px 14px;border-radius:4px;
-  transform:rotate(-6deg) scale(2.4);opacity:0}
-.celebrate.show .stamp-ok{animation:stampIn .5s .15s var(--ease-out) forwards}
-@keyframes stampIn{to{transform:rotate(-6deg) scale(1);opacity:1}}
-.celebrate h2{font-family:var(--font-display);font-style:italic;font-size:clamp(48px,13vw,88px);letter-spacing:-.03em;line-height:.9;margin:24px 0 8px}
-.celebrate .ticket{margin:28px 0;text-align:left;transform:translateY(30px);opacity:0}
-.celebrate.show .ticket{animation:rise .6s .45s var(--ease-out) forwards}
-@keyframes rise{to{transform:none;opacity:1}}
+.celebrate .inner{position:relative;z-index:52;max-width:400px;margin:0 auto;text-align:center}
+.seal{display:inline-block;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.22em;color:var(--gold);
+  border:1px solid var(--gold);padding:8px 12px;transform:rotate(-6deg)}
+.celebrate.show .seal{animation:stampIn .45s .15s var(--ease) both}
+@keyframes stampIn{from{transform:rotate(-6deg) scale(2.4);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.celebrate h2{font-size:clamp(56px,16vw,88px);line-height:.95;margin:22px 0 6px}
+.celebrate .ticket{margin:28px 0 24px;text-align:left}
+.celebrate.show .ticket{animation:rise .6s .4s var(--ease) both}
+@keyframes rise{from{transform:translateY(28px);opacity:0}}
 .celebrate .actions{display:grid;gap:12px}
-.celebrate .ticket .pass{background-color:var(--color-near-black)}
+.celebrate.show .actions{animation:rise .6s .6s var(--ease) both}
 
-/* ============ Bonos ============ */
+/* ---------- Bonos ---------- */
 .summary{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
-.summary div{padding:24px 0}
-.summary div+div{padding-left:20px;border-left:1px solid var(--hairline)}
-.summary b{display:block;font-weight:300;font-size:clamp(22px,5vw,40px);letter-spacing:-.03em;margin-top:6px}
-.vouchers{display:grid;gap:20px;margin-top:40px}
-@media(min-width:760px){.vouchers{grid-template-columns:repeat(2,1fr)}}
-.voucher .amount{font-size:clamp(40px,10vw,56px);font-weight:300;letter-spacing:-.04em;line-height:1;margin:12px 0 4px}
-.voucher .amount small{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--color-steel);margin-left:6px}
-.voucher.redeemed{opacity:.5}
-.voucher.redeemed .amount{text-decoration:line-through;text-decoration-thickness:1px}
-.voucher.featured{background:radial-gradient(120% 120% at 100% 0%,rgba(175,80,255,.55),rgba(175,80,255,.08) 60%),var(--wash)}
-.voucher.empty{border-style:dashed;display:grid;place-items:center;min-height:220px;color:var(--color-steel);text-align:center}
-.confirm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
-table.records{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
-.records th{text-align:left;font-weight:400;padding:12px 0;border-bottom:1px solid var(--hairline-strong)}
-.records td{padding:16px 0;border-bottom:1px solid var(--hairline);font-weight:300}
-.records td.num,.records th.num{text-align:right;font-variant-numeric:tabular-nums}
+.summary div{padding:18px 0;min-width:0}
+.summary div+div{padding-left:14px;border-left:1px solid var(--hairline)}
+.summary b{display:block;font-weight:300;font-size:clamp(17px,5vw,26px);letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+.summary .dim b{color:var(--muted)}
+.vouchers{display:grid;gap:16px;margin-top:28px}
+.voucher .amount{font-size:clamp(42px,12vw,56px);font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:14px;white-space:nowrap}
+.voucher .amount small{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--muted);margin-left:6px;vertical-align:middle}
+.voucher .note{font-weight:300;color:rgba(247,249,250,.8);margin-top:6px}
+.voucher.featured{background:radial-gradient(90% 70% at 100% 0%,rgba(255,46,77,.24),transparent 70%),rgba(9,9,9,.85)}
+.voucher .actions-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;min-height:42px}
+.voucher.redeemed .amount{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.voucher.redeemed .note{color:var(--muted)}
+.redeemed-seal{font-family:var(--font-mono);font-weight:500;font-size:9px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold);padding:5px 8px;transform:rotate(-3deg)}
+.voucher.empty{border-style:dashed;text-align:center;color:var(--muted);padding:28px;text-decoration:none;display:block}
+.best{margin-top:24px}
+.best .big{font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+table.records{width:100%;border-collapse:collapse;margin-top:24px}
+.records th{text-align:left;padding:10px 0;border-bottom:1px solid var(--hairline-strong)}
+.records td{padding:14px 0;border-bottom:1px solid var(--hairline);font-weight:300;vertical-align:middle}
+.records .r{text-align:right}
+.records .bars{display:flex;gap:3px;margin-top:6px}
+.records .bars i{width:10px;height:2px;background:var(--text);opacity:.7}
+.records .bars i.ok{background:var(--emerald);opacity:1}
 
-/* ============ Footer ============ */
-footer{margin-top:var(--section-gap);border-top:1px solid var(--hairline)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;padding:28px 24px;font-size:14px;color:rgba(247,249,250,.8);flex-wrap:wrap}
-footer .coords{font-variant-numeric:tabular-nums}
+/* ---------- Llegada ---------- */
+.arrival .hero{padding-top:64px}
+.arrival .llegaste{font-size:clamp(76px,22vw,120px);line-height:.9;margin-top:14px}
+.arrival .dest{font-size:clamp(28px,8vw,40px);font-weight:300;letter-spacing:-.03em}
+.arrival blockquote{margin:28px 0;padding-left:16px;border-left:1px solid var(--hairline-strong);font-size:19px;font-weight:300}
 
-/* ============ Organizer ============ */
-.qr-grid{display:grid;gap:20px;margin:40px 0}
-@media(min-width:760px){.qr-grid{grid-template-columns:repeat(2,1fr)}}
-.qr-card{background:#fff;color:#090909;border-radius:var(--radius-cards);padding:28px;text-align:center}
-.qr-card svg{width:220px;height:220px}
-.qr-card code{font-family:var(--font-mono);font-size:14px;letter-spacing:.1em}
+/* ---------- Organizador ---------- */
+.stub{background:#fff;color:#090909;border-radius:var(--r-card);padding:24px;text-align:center;position:relative}
+.stub svg.qr{width:200px;height:200px;margin:14px auto;display:block}
+.stub .micro{color:#555}
+.stub .cut{margin-top:18px;border-top:1px dashed #999;padding-top:10px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:#777}
+.stubs{display:grid;gap:16px;margin:28px 0}
+@media print{
+  .nav,footer,.no-print{display:none!important}
+  body{background:#fff}
+  .stub{break-inside:avoid;border:1px solid #ccc}
+}
 
-.view{animation:viewIn .4s var(--ease-out)}
-@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+/* ---------- Footer ---------- */
+footer{margin-top:72px;border-top:1px solid var(--hairline)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:24px;font-size:13px;color:rgba(247,249,250,.75)}
+
+.view{animation:viewIn .28s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .streak{display:none}
@@ -250,26 +285,15 @@ footer .coords{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Principal">
-  <div class="wrap">
-    <a class="brand" href="#/">Vuelo 24·12<small>NAVIDAD</small></a>
-    <div class="nav-links">
-      <a href="#/retos" data-nav="retos">Retos</a>
-      <a href="#/bonos" data-nav="bonos">Bonos</a>
-    </div>
-  </div>
-</nav>
+<nav class="nav" aria-label="Principal"><div class="wrap" id="navbar"></div></nav>
 <main id="app"></main>
 <footer>
   <div class="wrap">
-    <span>+&nbsp;&nbsp;Vuelo directo&nbsp;&nbsp;·&nbsp;&nbsp;Casa → Sorpresa</span>
-    <span class="coords" id="coords">4.7110° N, 74.0721° W&nbsp;&nbsp;♥</span>
+    <span>+&nbsp;&nbsp;Vuelo directo · Casa → Sorpresa</span>
+    <span class="num">4.7110° N, 74.0721° W&nbsp;&nbsp;♥</span>
   </div>
 </footer>
-
-<div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="cel-title">
-  <div class="inner" id="cel-inner"></div>
-</div>
+<div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="cel-title"><div class="inner" id="cel-inner"></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
@@ -277,304 +301,436 @@ footer .coords{font-variant-numeric:tabular-nums}
    CONFIGURACIÓN — edita aquí los retos, respuestas y bonos.
    type: "texto" | "opciones" | "qr"
    answers: respuestas aceptadas (no importan mayúsculas ni tildes)
-   Para "qr": answers = texto que contiene el QR impreso (ver #organizador)
+   origen / destino: lugar de la casa donde empieza y termina la escala
+   "qr": answers = texto del QR impreso (ver #organizador)
    ===================================================================== */
 const CONFIG = {
-  pasajera: "Mi amor",            // nombre en el pase de abordar
+  pasajera: "Mi amor",
   destino: "Sorpresa",
-  heroPhoto: "",                   // opcional: ruta a una foto, ej. "foto.jpg"
+  codigoVuelo: "2412-BOG",
+  mensajeFinal: "Gracias por este año. Te amo.",
   retos: [
-    { id:"r1", title:"El reloj del árbol", type:"texto",
+    { id:"r1", title:"El reloj del árbol", type:"texto", origen:"Sala", destino:"Árbol",
       prompt:"Tengo agujas pero no coso, tengo números pero no soy teléfono. ¿Qué soy?",
       answers:["reloj","un reloj","el reloj"], hint:"Lo miras cada mañana para no llegar tarde.",
       bono:50000, bonoNote:"Para un café y algo dulce" },
-    { id:"r2", title:"Nuestra primera cita", type:"opciones",
+    { id:"r2", title:"Nuestra primera cita", type:"opciones", origen:"Árbol", destino:"Cocina",
       prompt:"¿Dónde fue nuestra primera cita?",
       options:["En un café","En el cine","En un parque","En un restaurante"], answers:["En un café"],
       hint:"Había olor a espresso…", bono:80000, bonoNote:"Para el libro que quieras" },
-    { id:"r3", title:"La pista escondida", type:"qr",
-      prompt:"Busca el QR donde duermen los calcetines y escanéalo.",
+    { id:"r3", title:"La pista escondida", type:"qr", origen:"Cocina", destino:"Cuarto",
+      prompt:"Busca el QR donde duermen los calcetines. Escanéalo o escribe el código impreso debajo.",
       answers:["VN-QR-CALCETINES"], hint:"Revisa el cajón de arriba.",
       bono:100000, bonoNote:"Para ropa nueva" },
-    { id:"r4", title:"El código del aniversario", type:"texto",
+    { id:"r4", title:"El código del aniversario", type:"texto", origen:"Cuarto", destino:"Estudio",
       prompt:"Escribe el código de 4 dígitos: día y mes de nuestro aniversario (DDMM).",
-      answers:["1402"], hint:"Fue en el mes del amor.", bono:120000, bonoNote:"Para una cena para dos" },
-    { id:"r5", title:"Última escala", type:"qr",
+      answers:["1402"], hint:"Fue en el mes del amor.", bono:120000, bonoNote:"Para una cena para dos", placeholder:"DDMM" },
+    { id:"r5", title:"Última escala", type:"qr", origen:"Estudio", destino:"Sorpresa",
       prompt:"El último QR está donde guardamos los regalos. Encuéntralo.",
       answers:["VN-QR-FINAL"], hint:"Arriba, muy arriba.", bono:150000, bonoNote:"Para el gran antojo del año" },
   ]
 };
+const HINT_AFTER = 3;
 
-/* ============ Estado (localStorage) ============ */
-const KEY = "vuelo-2412-v1";
+/* ============ Estado ============ */
+const KEY = "vuelo-2412-v2";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {retos:{}} } catch { return {retos:{}} } };
 let state = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const rs = id => (state.retos[id] ||= {attempts:0});
-
-const cop = n => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
+const R = CONFIG.retos;
+const cop = n => "$ " + new Intl.NumberFormat("es-CO").format(n);
 const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim().replace(/\s+/g," ");
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = i => String(i+1).padStart(2,"0");
-const total = CONFIG.retos.reduce((a,r)=>a+r.bono,0);
+const total = R.reduce((a,r)=>a+r.bono,0);
 const solved = r => !!state.retos[r.id]?.solvedAt;
-const unlocked = i => i===0 || solved(CONFIG.retos[i-1]);
+const unlocked = i => i===0 || solved(R[i-1]);
+const allDone = () => R.every(solved);
 const typeLabel = {texto:"Acertijo", opciones:"Trivia", qr:"Escanea QR"};
-const voucherCode = r => "VN-" + r.id.toUpperCase() + "-" + (Math.abs([...r.id+r.bono].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%9000+1000);
+const vcode = r => "VN-" + r.id.toUpperCase() + "-" + (Math.abs([...r.id+r.bono].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%9000+1000);
+const plural = (n,s,p) => `${n} ${n===1?s:p}`;
+const fmtDate = t => new Date(t).toLocaleDateString("es-CO",{day:"2-digit",month:"2-digit",year:"numeric"});
 
-function barcode(seed, h=44){
+/* ============ Iconos (SVG en línea, trazo 1.5) ============ */
+const P = {
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
+  camoff:'<path d="M3 3l18 18M10.5 6H15l2 2h2a1 1 0 0 1 1 1v8M16 18H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2"/><path d="M9.5 10.5a3 3 0 0 0 4 4"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 17M8 15.5L20 7"/>',
+  plane:'<path d="M3 13.5l7-1.5 4-8 2 .5-1.5 7.5 5.5-1 1 2-6 2.5-1.5 5-2-.5.5-4.5-6.5 1z"/>',
+};
+const icon = (n, cls="ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+function barcode(seed, h=34){
   let x=0, bars="", s=[...seed].reduce((a,c)=>a+c.charCodeAt(0),0);
-  for(let i=0;i<64 && x<300;i++){ s=(s*9301+49297)%233280; const w=1+Math.floor(s/233280*3); if(i%2===0) bars+=`<rect x="${x}" y="0" width="${w}" height="${h}"/>`; x+=w+1; }
+  for(let i=0;i<70 && x<260;i++){ s=(s*9301+49297)%233280; const w=1+Math.floor(s/233280*3); if(i%2===0) bars+=`<rect x="${x}" y="0" width="${w}" height="${h}"/>`; x+=w+1.4; }
   return `<svg class="barcode" viewBox="0 0 ${x} ${h}" preserveAspectRatio="none" fill="#f7f9fa" aria-hidden="true">${bars}</svg>`;
 }
 
 /* ============ Router ============ */
 const app = document.getElementById("app");
+const navbar = document.getElementById("navbar");
+function setNav(page, i){
+  if (page==="reto") {
+    navbar.innerHTML = `<a class="crumb" href="#/retos">${icon("back")} ESCALAS</a><span class="micro on" style="letter-spacing:.2em">ESCALA ${pad(i)} / ${String(R.length).padStart(2,"0")}</span>`;
+  } else {
+    navbar.innerHTML = `<a class="brand" href="#/">Vuelo 24·12<small>NAVIDAD</small></a>
+      <div class="nav-links"><a href="#/retos" ${page==="retos"?'aria-current="page"':""}>RETOS</a><a href="#/bonos" ${page==="bonos"?'aria-current="page"':""}>BONOS</a></div>`;
+  }
+}
 function route(){
   stopScan();
   document.getElementById("celebrate").classList.remove("show");
   const h = location.hash || "#/";
   const [, page, id] = h.split("/");
-  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===page) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-  let html;
-  if (h.startsWith("#organizador")) html = viewOrganizer();
-  else if (page==="retos") html = viewList();
-  else if (page==="reto") html = viewChallenge(id);
-  else if (page==="bonos") html = viewBonos();
-  else html = viewLanding();
+  let html, idx = R.findIndex(r=>r.id===id);
+  if (h.startsWith("#organizador")) { setNav("org"); html = viewOrganizer(); }
+  else if (page==="retos") { setNav("retos"); html = viewList(); }
+  else if (page==="reto") { setNav("reto", idx); html = viewChallenge(idx); }
+  else if (page==="bonos") { setNav("bonos"); html = viewBonos(); }
+  else if (page==="llegada") { setNav("llegada"); html = viewArrival(); }
+  else { setNav("home"); html = viewLanding(); }
   app.innerHTML = `<div class="view">${html}</div>`;
   window.scrollTo({top:0});
-  bind(page, id);
+  bind(page, idx);
 }
 addEventListener("hashchange", route);
 
-/* ============ Views ============ */
+/* ============ Piezas compartidas ============ */
+const bokeh = () => `<div class="bokeh" aria-hidden="true">
+  <i class="r" style="width:220px;height:220px;left:-90px;top:40px"></i>
+  <i class="y" style="width:160px;height:160px;right:-60px;top:-30px;animation-delay:-4s"></i>
+  <i class="g" style="width:180px;height:180px;right:-80px;top:260px;animation-delay:-8s"></i>
+  <i class="y sharp" style="width:26px;height:26px;left:18%;top:8px"></i>
+  <i class="r sharp" style="width:18px;height:18px;right:22%;top:120px"></i>
+  <i class="g sharp" style="width:22px;height:22px;left:8%;top:330px"></i>
+  <i class="y" style="width:120px;height:120px;left:-40px;bottom:-30px;animation-delay:-6s"></i>
+</div><div class="stars"></div><div class="streak"></div>`;
+
+function track(){
+  const done = R.filter(solved).length;
+  const cur = R.findIndex(r=>!solved(r));
+  const pct = done===0 ? 0 : Math.min(100, (done/(R.length-1))*100);
+  return `<div class="itinerary">
+    <div class="row-between"><span class="micro">Itinerario · ${R.length} escalas</span><span class="micro">COP</span></div>
+    <div class="track"><span class="plane">${icon("plane")}</span>
+      <span class="fill" style="width:${done?`calc(${pct}% - 0px)`:"0"}"></span>
+      ${R.map((r,i)=>`<span class="dot ${solved(r)?"ok":i===cur?"cur":""}"></span>`).join("")}</div>
+    <div class="row-between"><span class="micro">BOG</span>${R.map((r,i)=>`<span class="micro ${solved(r)?"ok":""}">${pad(i)}</span>`).join("")}</div>
+  </div>`;
+}
+
+function voucherCard(r, {featured=false, withActions=true}={}){
+  const i = R.indexOf(r), s = state.retos[r.id];
+  const redeemed = !!s.redeemedAt;
+  return `<article class="card voucher ${featured&&!redeemed?"featured":""} ${redeemed?"redeemed":""}" data-id="${r.id}">
+    <div class="row-between">
+      <span class="micro on"><span class="sparkle">✦</span>&nbsp; BONO ${pad(i)}</span>
+      ${redeemed ? `<span class="redeemed-seal">REDIMIDO ${fmtDate(s.redeemedAt)}</span>` : `<span class="micro ok">${withActions?"DISPONIBLE":"VÁLIDO"}</span>`}
+    </div>
+    <div class="amount">${cop(r.bono)}<small>COP</small></div>
+    <p class="note">${esc(r.bonoNote||r.title)}</p>
+    ${withActions ? `<div class="actions-row">
+        <span class="micro">${vcode(r)}</span>
+        ${redeemed ? "" : `<button class="btn btn-sm" data-redeem="${r.id}">Redimir bono</button>`}
+      </div>` : `<div class="divider" style="margin-top:18px"></div>
+      <div class="row-between" style="margin-top:16px"><div><span class="micro">Código</span><span class="val" style="font-family:var(--font-mono);font-size:14px;letter-spacing:.1em">${vcode(r)}</span></div>
+      <div style="text-align:right"><span class="micro">Intentos</span><span class="val">${s.attempts}</span></div></div>`}
+    <div class="tear"></div>
+    <div class="bar-row">${barcode(vcode(r))}<span class="micro">${withActions?`ESCALA ${pad(i)}`:"24·12"}</span></div>
+  </article>`;
+}
+
+/* ============ Vistas ============ */
 function viewLanding(){
-  const done = CONFIG.retos.filter(solved).length;
-  const startHref = done===CONFIG.retos.length ? "#/bonos" : "#/retos";
-  const startLabel = done===0 ? "Empezar los retos" : done===CONFIG.retos.length ? "Ver mis bonos" : "Continuar el viaje";
+  const done = R.filter(solved).length;
+  const [href,label] = allDone() ? ["#/llegada","Ver tu llegada"] : done ? ["#/retos","Continuar el viaje"] : ["#/retos","Empezar los retos"];
   return `
-  <section class="hero">
-    <div class="sky ${CONFIG.heroPhoto?'photo':''}" ${CONFIG.heroPhoto?`style="--hero-photo:url('${esc(CONFIG.heroPhoto)}')"`:""}></div>
-    <div class="stars"></div><div class="streak"></div>
-    <div class="wrap"><div class="hero-grid">
-      <div>
-        <p class="display-it">Feliz</p>
-        <h1 class="display-sans">Navidad, ${esc(CONFIG.pasajera)}</h1>
-        <p class="display-it sm">tu viaje empieza aquí</p>
-        <p class="hero-sub">${CONFIG.retos.length} retos, ${CONFIG.retos.length} premios. Cada reto que resuelvas te da un bono de compra para usar cuando quieras.</p>
-      </div>
-      <article class="pass" aria-label="Pase de abordar">
-        <div class="pass-top"><span class="label">✦ Pase de abordar</span><span class="mono-label">Vuelo 24·12</span></div>
+  <section class="hero">${bokeh()}
+    <div class="wrap">
+      <p class="it feliz">Feliz</p>
+      <h1>Navidad, ${esc(CONFIG.pasajera.toLowerCase()==="mi amor"?"mi amor":CONFIG.pasajera)}</h1>
+      <p class="it sub">tu viaje empieza aquí</p>
+      <p class="intro">${R.length} retos, ${R.length} premios. Cada reto que resuelvas te da un bono de compra para usar cuando quieras.</p>
+      <article class="card pass" aria-label="Pase de abordar">
+        <div class="row-between"><span class="micro on"><span class="sparkle">✦</span>&nbsp; Pase de abordar</span><span class="micro">Vuelo 24·12</span></div>
         <div class="route">
-          <div><span class="mono-label">Origen</span><b>Casa</b></div>
-          <div class="plane">→</div>
-          <div class="to"><span class="mono-label">Destino</span><b>${esc(CONFIG.destino)}</b></div>
+          <div><span class="micro">Origen</span><b>Casa</b></div><span class="arrow">→</span>
+          <div class="to"><span class="micro">Destino</span><b>${esc(CONFIG.destino)}</b></div>
         </div>
-        <div class="pass-meta">
-          <div><span class="mono-label">Pasajera</span><span>${esc(CONFIG.pasajera)}</span></div>
-          <div><span class="mono-label">Escalas</span><span>${done}/${CONFIG.retos.length}</span></div>
-          <div><span class="mono-label">Premios</span><span>${cop(total).replace(/\s/g," ")}</span></div>
+        <div class="divider"></div>
+        <div class="grid3" style="margin-top:18px">
+          <div><span class="micro">Pasajera</span><span class="val">${esc(CONFIG.pasajera)}</span></div>
+          <div><span class="micro">Escalas</span><span class="val num">${done}/${R.length}</span></div>
+          <div><span class="micro">Premios</span><span class="val money">${cop(total)}</span></div>
         </div>
-        ${barcode("vuelo2412")}
-        <a class="btn btn-signal" href="${startHref}">${startLabel} →</a>
+        <div class="tear"></div>
+        <div class="bar-row">${barcode("vuelo2412")}<span class="micro">${esc(CONFIG.codigoVuelo)}</span></div>
+        <a class="btn btn-red block" style="margin-top:22px" href="${href}">${label} →</a>
       </article>
-    </div></div>
+    </div>
   </section>
-  <section class="block"><div class="wrap">
+  <section class="section"><div class="wrap">
     <h2 class="stamp">Reglas</h2>
-    <div class="rows">
-      <div class="row"><span class="n">01</span><p>Cada reto es una <strong>escala</strong> del viaje. Se abren en orden: resuelve uno para desbloquear el siguiente.</p></div>
-      <div class="row"><span class="n">02</span><p>Cada reto resuelto te da un <strong>bono de compra en pesos</strong>. Quedan guardados en «Bonos» para redimirlos cuando quieras.</p></div>
-      <div class="row"><span class="n">03</span><p>Puedes intentar todas las veces que necesites, pero <strong>cada intento queda en tu récord</strong>. Después del tercer fallo aparece una pista.</p></div>
-      <div class="row"><span class="n">04</span><p>Algunas pistas están <strong>escondidas en la casa</strong> como un código QR. Cuando llegues a esas escalas, abre la cámara y escanéalo.</p></div>
+    <div class="rules">
+      <div class="rule"><span class="n">01</span><p>Cada reto es una escala del viaje. Se abren en orden.</p></div>
+      <div class="rule"><span class="n">02</span><p>Cada reto resuelto te da un bono de compra en pesos.</p></div>
+      <div class="rule"><span class="n">03</span><p>Puedes intentar todas las veces que quieras, pero cada intento queda en tu récord. Después del tercer fallo aparece una pista.</p></div>
+      <div class="rule"><span class="n">04</span><p>Algunas pistas están escondidas en la casa como un código QR: abre la cámara y escanéalo.</p></div>
     </div>
-    <div class="cta-band">
-      <p class="label">Total en premios · ${cop(total)}</p>
-      <a class="btn" href="${startHref}">${startLabel}</a>
-    </div>
+    ${track()}
   </div></section>`;
 }
 
 function viewList(){
-  const done = CONFIG.retos.filter(solved).length;
-  const currentIdx = CONFIG.retos.findIndex(r=>!solved(r));
+  const done = R.filter(solved).length, cur = R.findIndex(r=>!solved(r));
+  const earned = R.filter(solved).reduce((a,r)=>a+r.bono,0);
   return `<div class="wrap">
-    <header class="page-head">
-      <h1 class="stamp">Escalas</h1>
-      <p>${done} de ${CONFIG.retos.length} completadas. ${done===CONFIG.retos.length ? "¡Llegaste al destino!" : "La siguiente te está esperando."}</p>
-      <div class="progress" aria-hidden="true">${CONFIG.retos.map(r=>`<i class="${solved(r)?'on':''}"></i>`).join("")}</div>
+    <header class="head"><h1 class="stamp">Escalas</h1>
+      <p class="lead">${done} de ${R.length} completadas. ${allDone()?"¡Llegaste al destino!":"La siguiente te está esperando."}</p>
+      <div class="progress" aria-hidden="true">${R.map(r=>`<i class="${solved(r)?"on":""}"></i>`).join("")}</div>
     </header>
     <div class="itin">
-      ${CONFIG.retos.map((r,i)=>{
+      ${R.map((r,i)=>{
         const s = state.retos[r.id]||{attempts:0};
-        const cls = solved(r) ? "done" : !unlocked(i) ? "locked" : i===currentIdx ? "current" : "";
-        const status = solved(r) ? `Completado en ${s.attempts} ${s.attempts===1?"intento":"intentos"}` : !unlocked(i) ? "Bloqueado" : s.attempts ? `${s.attempts} ${s.attempts===1?"intento":"intentos"} hasta ahora` : "Disponible";
-        return `<a class="stop ${cls}" href="#/reto/${r.id}" ${!unlocked(i)?'aria-disabled="true" tabindex="-1"':""}>
-          <span class="node"></span><span class="ghost-n">${pad(i)}</span>
-          <span class="tag">${typeLabel[r.type]}</span>
-          <h3>${!unlocked(i) ? "Escala "+pad(i) : esc(r.title)}</h3>
-          <div class="meta"><span>${status}</span><span>Premio · ${cop(r.bono)}</span></div>
-        </a>`;}).join("")}
-    </div></div>`;
-}
-
-function viewChallenge(id){
-  const i = CONFIG.retos.findIndex(r=>r.id===id);
-  const r = CONFIG.retos[i];
-  if (!r || !unlocked(i)) { setTimeout(()=>location.hash="#/retos"); return ""; }
-  const s = rs(r.id);
-  let input = "";
-  if (solved(r)) input = `<p class="label">Ya resolviste esta escala ✓</p><div class="cta-band" style="margin-top:20px"><a class="btn" href="#/bonos">Ver bono</a></div>`;
-  else if (r.type==="opciones") input = `<div class="opts" id="opts">${r.options.map((o,k)=>`<button class="opt" data-v="${esc(o)}"><span>${String.fromCharCode(65+k)}</span>${esc(o)}</button>`).join("")}</div>`;
-  else if (r.type==="qr") input = `
-    <div class="scanner" id="scanner"><div class="idle"><p>Encuentra el QR y apunta la cámara hacia él.</p><button class="btn btn-ghost" id="cam">Abrir cámara</button></div></div>
-    <details class="manual"><summary>¿La cámara no funciona? Escribe el código del QR</summary>
-      <form class="answer" id="form"><input class="field" id="ans" autocomplete="off" placeholder="Código del QR"><button class="btn">Validar</button></form></details>`;
-  else input = `<form class="answer" id="form"><label class="sr" for="ans">Tu respuesta</label><input class="field" id="ans" autocomplete="off" autocapitalize="off" placeholder="Tu respuesta"><button class="btn">Responder</button></form>`;
-  return `<div class="wrap">
-    <a class="back" href="#/retos">← Escalas</a>
-    <div class="challenge">
-      <div id="card">
-        <div style="display:flex;gap:12px;align-items:center"><span class="mono-label">Escala ${pad(i)}</span><span class="tag">${typeLabel[r.type]}</span></div>
-        <h1 class="q">${esc(r.prompt)}</h1>
-        ${input}
-        <p class="feedback" id="fb" aria-live="polite"></p>
-        <div id="hint">${s.attempts>=3 && r.hint && !solved(r) ? hintHTML(r) : ""}</div>
-      </div>
-      <aside class="side">
-        <div><span class="mono-label">Intentos</span><div class="big" id="att">${s.attempts}</div></div>
-        <hr class="hairline">
-        <div><span class="mono-label">Premio de esta escala</span><div class="prize">${cop(r.bono)}</div><p class="label" style="margin-top:6px;text-transform:none;letter-spacing:0">${esc(r.bonoNote||"")}</p></div>
-      </aside>
-    </div></div>`;
-}
-const hintHTML = r => `<div class="hint"><span class="mono-label">Pista</span><p style="margin-top:6px">${esc(r.hint)}</p></div>`;
-
-function viewBonos(){
-  const won = CONFIG.retos.filter(solved);
-  const earned = won.reduce((a,r)=>a+r.bono,0);
-  const redeemed = won.filter(r=>state.retos[r.id].redeemedAt).reduce((a,r)=>a+r.bono,0);
-  const best = won.length ? Math.min(...won.map(r=>state.retos[r.id].attempts)) : null;
-  return `<div class="wrap">
-    <header class="page-head"><h1 class="stamp">Bonos</h1>
-      <p>Tus premios quedan aquí. Muéstrale el bono a tu Santa favorito para redimirlo.</p></header>
-    <div class="summary">
-      <div><span class="mono-label">Ganado</span><b>${cop(earned)}</b></div>
-      <div><span class="mono-label">Disponible</span><b>${cop(earned-redeemed)}</b></div>
-      <div><span class="mono-label">Por ganar</span><b>${cop(total-earned)}</b></div>
+        const st = solved(r) ? "done" : !unlocked(i) ? "locked" : i===cur ? "current" : "";
+        if (st==="locked") return `<div class="stop locked" aria-disabled="true"><span class="node"></span><span class="ghost">${pad(i)}</span>
+          <span class="lock">${icon("lock")}</span><h3 style="margin-top:0">Escala ${pad(i)}</h3><p class="meta">Bloqueado</p></div>`;
+        const meta = st==="done" ? `Completado en ${plural(s.attempts,"intento","intentos")}${s.attempts===1?' <span class="sparkle">★</span>':""} · Premio <span class="money">${cop(r.bono)}</span>`
+          : `${s.attempts?plural(s.attempts,"intento","intentos")+" hasta ahora":"Disponible"} · Premio <span class="money">${cop(r.bono)}</span>`;
+        return `<a class="stop ${st}" href="#/reto/${r.id}"><span class="node">${st==="done"?icon("check"):""}</span><span class="ghost">${pad(i)}</span>
+          <span class="tag">${typeLabel[r.type]}</span><h3>${esc(r.title)}</h3><p class="meta">${meta}</p>
+          ${st==="current"?`<span class="btn btn-sm" style="border-color:var(--text);background:transparent">Ir a la escala →</span>`:""}</a>`;
+      }).join("")}
     </div>
-    <div class="vouchers">
-      ${won.map((r,k)=>voucherHTML(r, k===won.length-1 && !state.retos[r.id].redeemedAt)).join("")}
-      ${won.length<CONFIG.retos.length ? `<a class="pass no-notch voucher empty" href="#/retos" style="text-decoration:none"><div><p class="mono-label">${CONFIG.retos.length-won.length} bonos bloqueados</p><p style="margin-top:8px;color:var(--color-almost-white)">Resuelve la siguiente escala →</p></div></a>`:""}
-    </div>
-    <h2 class="stamp" style="margin-top:var(--section-gap)">Récords</h2>
-    <table class="records">
-      <thead><tr><th>Escala</th><th class="num">Intentos</th><th class="num">Estado</th></tr></thead>
-      <tbody>${CONFIG.retos.map((r,i)=>{const s=state.retos[r.id]||{attempts:0};
-        return `<tr><td><span class="mono-label">${pad(i)}</span>&nbsp;&nbsp;${unlocked(i)?esc(r.title):"Bloqueado"}</td>
-        <td class="num">${s.attempts||"—"}${solved(r)&&s.attempts===best?" ★":""}</td>
-        <td class="num">${solved(r)?"✓":unlocked(i)?"En curso":"—"}</td></tr>`}).join("")}</tbody>
-    </table>
-    <p class="label" style="margin-top:16px;text-transform:none;letter-spacing:0">★ tu mejor récord (menos intentos).</p>
+    <p class="micro foot-sum">Ganado ${cop(earned)} · Por ganar ${cop(total-earned)}</p>
   </div>`;
 }
-function voucherHTML(r, featured){
-  const s = state.retos[r.id];
-  const i = CONFIG.retos.indexOf(r);
-  return `<article class="pass voucher ${s.redeemedAt?'redeemed':''} ${featured?'featured':''}" data-id="${r.id}">
-    <div class="pass-top"><span class="label">✦ Bono ${pad(i)}</span><span class="mono-label">${s.redeemedAt?"Redimido":"Válido"}</span></div>
-    <div class="amount">${cop(r.bono).replace("COP","").trim()}<small>COP</small></div>
-    <p style="font-weight:300;color:rgba(247,249,250,.8)">${esc(r.bonoNote||r.title)}</p>
-    <div class="pass-meta" style="grid-template-columns:1fr 1fr">
-      <div><span class="mono-label">Código</span><span style="font-family:var(--font-mono);font-size:14px">${voucherCode(r)}</span></div>
-      <div><span class="mono-label">Intentos</span><span>${s.attempts}</span></div>
+
+function viewChallenge(i){
+  const r = R[i];
+  if (!r || !unlocked(i)) { setTimeout(()=>location.hash="#/retos"); return ""; }
+  const s = rs(r.id), done = solved(r);
+  let input;
+  if (done) input = `<p class="feedback ok">Ya resolviste esta escala ✓</p><a class="btn btn-red block" style="margin-top:12px" href="#/bonos">Ver mi bono →</a>`;
+  else if (r.type==="opciones") input = `<span class="micro field-lbl">Elige una respuesta</span><div class="opts" id="opts">${r.options.map((o,k)=>`<button class="opt" data-v="${esc(o)}"><span class="k">${String.fromCharCode(65+k)}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  else if (r.type==="qr") input = `
+    <div id="scanbox"></div>
+    <div class="stack" id="qr-actions">
+      <button class="btn btn-red block" id="cam">${icon("qr")} Escanear código QR</button>
     </div>
-    ${barcode(voucherCode(r),36)}
-    <div class="confirm-row">${s.redeemedAt ? `<span class="label">Redimido el ${new Date(s.redeemedAt).toLocaleDateString("es-CO")}</span>` : `<button class="btn btn-sm" data-redeem="${r.id}">Redimir bono</button>`}</div>
-  </article>`;
+    <form id="form" style="margin-top:22px" autocomplete="off">
+      <label class="micro field-lbl" for="ans">Código de escala</label>
+      <input class="field" id="ans" autocapitalize="characters" placeholder="Ej. VN-QR-…">
+      <button class="btn block" style="margin-top:12px">Validar código →</button>
+    </form>`;
+  else input = `<form id="form" autocomplete="off">
+      <label class="micro field-lbl" for="ans">Tu respuesta</label>
+      <input class="field" id="ans" autocapitalize="off" placeholder="${esc(r.placeholder||"Escribe aquí")}">
+      <button class="btn btn-red block" style="margin-top:14px">Responder →</button>
+    </form>`;
+  return `<div class="wrap">
+    <header class="ch-head">
+      <div class="row-between"><span class="tag">${typeLabel[r.type]}</span><span class="micro">Premio · <span class="money">${cop(r.bono)}</span> COP</span></div>
+      <h1 class="stamp">Escala ${pad(i)}</h1>
+      <p class="title">${esc(r.title)}</p>
+    </header>
+    <article class="card" id="card">
+      <span class="micro">Instrucción de vuelo</span>
+      <p class="instruction">${esc(r.prompt)}</p>
+      <div class="divider" style="margin-top:20px"></div>
+      <div class="grid3" style="margin-top:16px">
+        <div><span class="micro">Origen</span><span class="val">${esc(r.origen||"—")}</span></div>
+        <div><span class="micro">Destino</span><span class="val">${esc(r.destino||"—")}</span></div>
+        <div><span class="micro">Intentos</span><span class="val num" id="att">${String(s.attempts).padStart(2,"0")}</span></div>
+      </div>
+      <div class="tear"></div>
+      ${input}
+      <p class="feedback" id="fb" aria-live="polite"></p>
+      ${done ? "" : `<p class="micro helper" id="helper">${helperText(r)}</p>`}
+    </article>
+    ${r.hint && !done ? `<div id="hintbox">${hintCard(r)}</div>` : ""}
+  </div>`;
+}
+const helperText = r => { const left = HINT_AFTER - rs(r.id).attempts; return left>0 ? `${plural(left,"fallo más","fallos más")} y se desbloquea una pista` : "Pista desbloqueada ↓"; };
+function hintCard(r){
+  const left = HINT_AFTER - rs(r.id).attempts;
+  return left>0
+    ? `<div class="card flat hint-card locked"><div class="row-between"><span class="micro on">Pista de emergencia</span><span class="micro">${icon("lock")} ${plural(left,"intento","intentos")} para verla</span></div><p>Si sigues fallando, aquí aparecerá una pista.</p></div>`
+    : `<div class="card flat hint-card open"><div class="row-between"><span class="micro on">Pista</span><span class="micro gold">✦ Desbloqueada</span></div><p>${esc(r.hint)}</p></div>`;
+}
+
+function viewBonos(){
+  const won = R.filter(solved);
+  const earned = won.reduce((a,r)=>a+r.bono,0);
+  const redeemed = won.filter(r=>state.retos[r.id].redeemedAt).reduce((a,r)=>a+r.bono,0);
+  const best = won.length ? won.reduce((b,r)=> state.retos[r.id].attempts < state.retos[b.id].attempts ? r : b) : null;
+  const latest = [...won].sort((a,b)=>state.retos[b.id].solvedAt-state.retos[a.id].solvedAt);
+  return `<div class="wrap">
+    <header class="head"><h1 class="stamp">Bonos</h1>
+      <p class="lead">Tus premios quedan aquí. Muéstrale el bono a tu Santa favorito para redimirlo.</p></header>
+    <div class="summary">
+      <div><span class="micro">Ganado</span><b>${cop(earned)}</b></div>
+      <div><span class="micro">Disponible</span><b>${cop(earned-redeemed)}</b></div>
+      <div class="dim"><span class="micro">Por ganar</span><b>${cop(total-earned)}</b></div>
+    </div>
+    <div class="vouchers">
+      ${latest.map((r,k)=>voucherCard(r,{featured:k===0})).join("")}
+      ${won.length<R.length ? `<a class="card flat voucher empty" href="#/retos">${plural(R.length-won.length,"bono bloqueado","bonos bloqueados")} · Resuelve la siguiente escala →</a>`:""}
+    </div>
+    <section class="section">
+      <h2 class="stamp">Récords</h2>
+      ${best ? `<div class="card flat best"><span class="micro">Mejor escala</span><p style="margin-top:8px">${esc(best.title)}</p>
+        <p class="big">${plural(state.retos[best.id].attempts,"intento","intentos")} <span class="sparkle">★</span></p></div>` : ""}
+      <table class="records">
+        <thead><tr><th class="micro">Escala</th><th class="micro r">Intentos</th><th class="micro r">Estado</th></tr></thead>
+        <tbody>${R.map((r,i)=>{ const s=state.retos[r.id]||{attempts:0}; const isBest = best && r.id===best.id;
+          return `<tr><td><span class="micro">${pad(i)}</span>&nbsp; ${unlocked(i)?esc(r.title):"Bloqueado"}
+              ${s.attempts?`<div class="bars">${Array.from({length:Math.min(s.attempts,12)},(_,k)=>`<i class="${solved(r)&&k===s.attempts-1?"ok":""}"></i>`).join("")}</div>`:""}</td>
+            <td class="r num">${s.attempts||"—"}${isBest?' <span class="sparkle">★</span>':""}</td>
+            <td class="r">${solved(r)?`<span style="color:var(--emerald)">✓</span>`:unlocked(i)?(s.attempts?"En curso":"Disponible"):"—"}</td></tr>`}).join("")}</tbody>
+      </table>
+      <p class="micro" style="margin-top:14px;text-transform:none;letter-spacing:.02em"><span class="sparkle">★</span> tu mejor récord (menos intentos).</p>
+    </section>
+  </div>`;
+}
+
+function viewArrival(){
+  if (!allDone()) { setTimeout(()=>location.hash="#/retos"); return ""; }
+  const tries = R.reduce((a,r)=>a+state.retos[r.id].attempts,0);
+  return `<div class="arrival"><section class="hero">${bokeh()}<div class="wrap">
+    <span class="micro on">Vuelo 24·12 · Aterrizaje</span>
+    <p class="it llegaste">Llegaste</p>
+    <p class="dest">a tu destino, ${esc(CONFIG.pasajera.toLowerCase()==="mi amor"?"mi amor":CONFIG.pasajera)}</p>
+    <article class="card" style="margin-top:32px">
+      <div class="row-between"><div><span class="micro on"><span class="sparkle">✦</span>&nbsp; Pase final</span><br><span class="micro">Casa → ${esc(CONFIG.destino)}</span></div>
+        <span class="redeemed-seal">DESTINO ALCANZADO</span></div>
+      <p class="micro" style="margin-top:24px">Total acumulado</p>
+      <div class="voucher"><div class="amount" style="margin-top:6px">${cop(total)}</div></div>
+      <p class="micro" style="margin-top:6px">COP en bonos</p>
+      <div class="divider" style="margin-top:20px"></div>
+      <div class="row-between" style="margin-top:16px"><div><span class="micro">Escalas</span><span class="val">${R.length}/${R.length} escalas</span></div>
+        <div style="text-align:right"><span class="micro">Total de intentos</span><span class="val num">${tries}</span></div></div>
+      <div class="tear"></div>
+      <div class="bar-row">${barcode("llegada")}<span class="micro">24·12</span></div>
+    </article>
+    <blockquote>${esc(CONFIG.mensajeFinal)}</blockquote>
+    <a class="btn btn-red block" href="#/bonos">Ver mis bonos →</a>
+  </div></section></div>`;
 }
 
 function viewOrganizer(){
-  const qrs = CONFIG.retos.filter(r=>r.type==="qr");
+  const qrs = R.map((r,i)=>({r,i})).filter(x=>x.r.type==="qr");
   setTimeout(()=>loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js").then(()=>{
-    document.querySelectorAll("[data-qr]").forEach(el=>{ const q=qrcode(0,"M"); q.addData(el.dataset.qr); q.make(); el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true}); });
-  }).catch(()=>{document.querySelectorAll("[data-qr]").forEach(el=>el.textContent="No se pudo cargar el generador de QR (sin internet).")}));
-  return `<div class="wrap"><header class="page-head"><h1 class="stamp">Organizador</h1>
-    <p>Imprime estos QR y escóndelos. Esta página no aparece en el menú: ábrela con <code>#organizador</code>.</p></header>
-    <div class="qr-grid">${qrs.map(r=>`<div class="qr-card"><div data-qr="${esc(r.answers[0])}"></div><p style="margin-top:12px"><b>${esc(r.title)}</b></p><code>${esc(r.answers[0])}</code></div>`).join("")}</div>
-    <button class="btn" id="reset">Reiniciar todo el progreso</button>
+    document.querySelectorAll("[data-qr]").forEach(el=>{ const q=qrcode(0,"M"); q.addData(el.dataset.qr); q.make();
+      el.innerHTML=q.createSvgTag({cellSize:6,margin:1,scalable:true}).replace("<svg ",'<svg class="qr" '); });
+  }).catch(()=>document.querySelectorAll("[data-qr]").forEach(el=>el.textContent="No se pudo cargar el generador de QR (sin internet).")));
+  return `<div class="wrap">
+    <header class="head"><span class="micro gold">Modo privado</span><h1 class="stamp" style="margin-top:12px">Organizador</h1>
+      <p class="lead">Imprime estos QR, recórtalos y escóndelos. Esta página no aparece en el menú: ábrela con <code>#organizador</code>.</p></header>
+    <div class="stubs">${qrs.map(({r,i})=>`<div class="stub">
+      <div class="row-between"><span class="micro">✦ Vuelo 24·12</span><span class="micro">Escala ${pad(i)}</span></div>
+      <div data-qr="${esc(r.answers[0])}"></div>
+      <p style="font-weight:500">${esc(r.title)}</p>
+      <p style="font-family:var(--font-mono);font-size:13px;letter-spacing:.12em;margin-top:4px">${esc(r.answers[0])}</p>
+      <div class="cut"><span>${icon("cut")}</span><span>Vuelo 24·12 · Escala ${pad(i)}</span></div></div>`).join("")}</div>
+    <div class="no-print" style="display:grid;gap:12px">
+      <button class="btn block" onclick="print()">Imprimir</button>
+      <div class="card flat" id="reset-box">
+        <span class="micro on">Reiniciar todo el progreso</span>
+        <p class="lead" style="margin-top:8px">Borra las escalas resueltas, intentos y bonos guardados en este dispositivo.</p>
+        <button class="btn block" style="margin-top:16px;border-color:var(--pink);color:var(--pink)" id="reset">Reiniciar</button>
+      </div>
+    </div>
   </div>`;
 }
 
 /* ============ Interacción ============ */
-function bind(page, id){
+function bind(page, i){
   if (location.hash.startsWith("#organizador")) {
-    document.getElementById("reset").onclick = e => {
-      if (e.target.dataset.sure){ state={retos:{}}; save(); location.hash="#/"; }
-      else { e.target.dataset.sure=1; e.target.textContent="¿Seguro? Toca otra vez para borrar"; }
+    const b = document.getElementById("reset");
+    b.onclick = () => {
+      const box = document.getElementById("reset-box");
+      box.insertAdjacentHTML("beforeend", `<p style="margin-top:16px">¿Seguro que quieres reiniciar el viaje desde cero?</p>
+        <div style="display:flex;gap:10px;margin-top:12px"><button class="btn btn-quiet" id="no">Cancelar</button><button class="btn btn-solid" id="yes">Sí, reiniciar</button></div>`);
+      b.remove();
+      document.getElementById("no").onclick = route;
+      document.getElementById("yes").onclick = () => { state={retos:{}}; save(); location.hash="#/"; };
     };
     return;
   }
   if (page==="bonos"){
     app.querySelectorAll("[data-redeem]").forEach(b=>b.onclick=()=>{
       const row=b.parentElement;
-      row.innerHTML=`<span class="label" style="margin-right:auto">¿Lo usaste ya?</span><button class="btn btn-sm" data-yes>Sí, redimir</button><button class="btn btn-sm" data-no>Cancelar</button>`;
+      row.innerHTML=`<span>¿Lo usaste ya?</span><span style="display:flex;gap:6px"><button class="btn btn-sm btn-quiet" data-no>Cancelar</button><button class="btn btn-sm btn-solid" data-yes>Sí, redimir</button></span>`;
       row.querySelector("[data-no]").onclick=route;
       row.querySelector("[data-yes]").onclick=()=>{ rs(b.dataset.redeem).redeemedAt=Date.now(); save(); route(); };
     });
   }
   if (page!=="reto") return;
-  const r = CONFIG.retos.find(x=>x.id===id); if(!r || solved(r)) return;
+  const r = R[i]; if(!r || solved(r)) return;
   const form = document.getElementById("form");
   if (form) form.onsubmit = e => { e.preventDefault(); const v=document.getElementById("ans").value; if(v.trim()) check(r,v); };
-  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(r,b.dataset.v));
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(r,b.dataset.v,b));
   const cam = document.getElementById("cam");
   if (cam) cam.onclick = () => startScan(r);
 }
 
-function check(r, value){
+function check(r, value, optBtn){
   const s = rs(r.id);
   s.attempts++; save();
-  document.getElementById("att").textContent = s.attempts;
+  document.getElementById("att").textContent = String(s.attempts).padStart(2,"0");
   const ok = r.answers.some(a=>norm(a)===norm(value));
   const fb = document.getElementById("fb");
-  if (ok){ s.solvedAt=Date.now(); save(); stopScan(); celebrate(r); return; }
+  if (ok){ s.solvedAt=Date.now(); save(); stopScan(); fb.className="feedback ok"; fb.textContent="¡Correcto!"; celebrate(r); return; }
   fb.className="feedback err";
-  fb.textContent = r.type==="qr" ? "Ese QR no es el de esta escala. Sigue buscando." : ["Casi… intenta otra vez.","Mmm, no es esa.","Respira y vuelve a intentar."][s.attempts%3];
+  fb.textContent = r.type==="qr" ? "Ese código no es el de esta escala. Sigue buscando." : ["Casi… intenta otra vez.","Mmm, no es esa.","Respira y vuelve a intentar."][s.attempts%3];
+  if (optBtn){ optBtn.classList.add("wrong"); if(!optBtn.querySelector(".x")) optBtn.insertAdjacentHTML("beforeend",`<span class="x">${icon("x")}</span>`); }
+  const ans=document.getElementById("ans"); if(ans){ ans.classList.add("err"); ans.select(); }
   const card=document.getElementById("card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
   if (navigator.vibrate) navigator.vibrate(60);
-  if (s.attempts>=3 && r.hint) document.getElementById("hint").innerHTML = hintHTML(r);
-  const ans=document.getElementById("ans"); if(ans && r.type!=="qr"){ ans.select(); }
+  const helper=document.getElementById("helper"); if(helper) helper.textContent=helperText(r);
+  const hb=document.getElementById("hintbox"); if(hb) hb.innerHTML=hintCard(r);
 }
 
 /* ============ Cámara / QR ============ */
 let stream=null, rafId=null;
 function loadScript(src){ return new Promise((res,rej)=>{ if(document.querySelector(`script[src="${src}"]`)) return res(); const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
-function stopScan(){ if(rafId) cancelAnimationFrame(rafId); rafId=null; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+function stopScan(){ if(rafId) cancelAnimationFrame(rafId); rafId=null; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  const box=document.getElementById("scanbox"); if(box) box.innerHTML=""; const a=document.getElementById("qr-actions"); if(a) a.hidden=false; }
+function camError(msg){
+  const box=document.getElementById("scanbox");
+  box.innerHTML = `<div class="card flat" style="text-align:center;padding:28px;margin-bottom:4px"><div style="font-size:28px;color:var(--pink)">${icon("camoff")}</div>
+    <p style="color:var(--pink);margin-top:10px">${msg}</p></div>`;
+  document.getElementById("ans").focus();
+}
 async function startScan(r){
-  const box = document.getElementById("scanner");
-  const fb = document.getElementById("fb");
-  if (!navigator.mediaDevices?.getUserMedia){ fb.className="feedback err"; fb.textContent="Este navegador no permite usar la cámara aquí (necesita https). Usa el código manual."; document.querySelector(".manual").open=true; return; }
+  const box = document.getElementById("scanbox");
+  if (!navigator.mediaDevices?.getUserMedia) return camError("Este navegador no permite usar la cámara aquí (necesita https). Escribe el código del QR abajo.");
   try { stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}); }
-  catch(e){ fb.className="feedback err"; fb.textContent="No pude abrir la cámara. Revisa el permiso o escribe el código manualmente."; document.querySelector(".manual").open=true; return; }
-  box.innerHTML = `<video playsinline muted autoplay></video><div class="frame"></div><div class="scanline"></div>`;
+  catch { return camError("No pude abrir la cámara. Revisa el permiso o escribe el código abajo."); }
+  document.getElementById("qr-actions").hidden = true;
+  box.innerHTML = `<div class="scanner"><video playsinline muted autoplay></video><div class="frame"><b></b><b></b><b></b><b></b></div><div class="line"></div>
+    <button class="btn btn-sm btn-glass close" id="close-cam">Cerrar cámara</button><p class="micro on status">Buscando el QR…</p></div>`;
+  document.getElementById("close-cam").onclick = stopScan;
   const video = box.querySelector("video"); video.srcObject = stream; await video.play().catch(()=>{});
-  fb.className="feedback"; fb.textContent="Buscando el QR…";
   let detector=null;
   if ("BarcodeDetector" in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes("qr_code")) detector=new BarcodeDetector({formats:["qr_code"]}); }catch{} }
   if (!detector) await loadScript("https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js").catch(()=>{});
   const canvas=document.createElement("canvas"), ctx=canvas.getContext("2d",{willReadFrequently:true});
   let last="", lastT=0, busy=false;
-  const tick = async (t) => {
+  const tick = async t => {
     if (!stream) return;
     rafId = requestAnimationFrame(tick);
     if (busy || t-lastT<180 || video.readyState<2) return;
-    lastT=t; busy=true;
-    let text=null;
+    lastT=t; busy=true; let text=null;
     try{
-      if (detector){ const codes=await detector.detect(video); text=codes[0]?.rawValue||null; }
-      else if (window.jsQR){ const w=video.videoWidth, h=video.videoHeight; canvas.width=w; canvas.height=h; ctx.drawImage(video,0,0,w,h); text=jsQR(ctx.getImageData(0,0,w,h).data,w,h)?.data||null; }
+      if (detector){ text=(await detector.detect(video))[0]?.rawValue||null; }
+      else if (window.jsQR){ const w=video.videoWidth,h=video.videoHeight; canvas.width=w; canvas.height=h; ctx.drawImage(video,0,0,w,h); text=jsQR(ctx.getImageData(0,0,w,h).data,w,h)?.data||null; }
     }catch{}
     busy=false;
     if (text && text!==last){ last=text; check(r,text); setTimeout(()=>last="",2500); }
@@ -584,39 +740,37 @@ async function startScan(r){
 
 /* ============ Celebración ============ */
 function celebrate(r){
-  const i = CONFIG.retos.indexOf(r), s = state.retos[r.id];
-  const next = CONFIG.retos[i+1];
+  const i = R.indexOf(r), s = state.retos[r.id], next = R[i+1];
   const el = document.getElementById("celebrate");
   document.getElementById("cel-inner").innerHTML = `
-    <span class="stamp-ok">APROBADO · ESCALA ${pad(i)}</span>
-    <h2 id="cel-title">¡Lo lograste!</h2>
-    <p style="color:rgba(247,249,250,.8)">En ${s.attempts} ${s.attempts===1?"intento":"intentos"}.</p>
-    <div class="ticket">${voucherHTML(r,true).replace(/<div class="confirm-row">[\s\S]*?<\/div>\s*<\/article>/,"</article>")}</div>
+    <span class="seal">APROBADO · ESCALA ${pad(i)}</span>
+    <h2 class="it" id="cel-title">¡Lo lograste!</h2>
+    <p style="color:rgba(247,249,250,.75)">En ${plural(s.attempts,"intento","intentos")}.</p>
+    <div class="ticket">${voucherCard(r,{featured:true, withActions:false})}</div>
     <div class="actions">
-      ${next ? `<a class="btn btn-signal" href="#/reto/${next.id}" data-close>Siguiente escala →</a>` : `<a class="btn btn-signal" href="#/bonos" data-close>Ver todos mis bonos →</a>`}
-      <a class="btn btn-ghost" href="#/bonos" data-close>Ver mis bonos</a>
+      ${next ? `<a class="btn btn-red" href="#/reto/${next.id}">Siguiente escala →</a>` : `<a class="btn btn-red" href="#/llegada">Ver tu llegada →</a>`}
+      <a class="btn btn-glass" href="#/bonos">Ver mis bonos</a>
     </div>`;
-  el.classList.add("show");
-  el.querySelectorAll("[data-close]").forEach(a=>a.addEventListener("click",()=>el.classList.remove("show")));
-  el.querySelector("a").focus({preventScroll:true});
+  el.classList.add("show"); el.scrollTop=0;
+  el.querySelector(".actions a").focus({preventScroll:true});
   if (navigator.vibrate) navigator.vibrate([40,60,40,60,120]);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) confetti();
 }
 function confetti(){
   const c=document.getElementById("confetti"), x=c.getContext("2d"), dpr=Math.min(devicePixelRatio||1,2);
-  c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.scale(dpr,dpr);
-  const colors=["#af50ff","#e1bdff","#f7f9fa"];
-  const P=Array.from({length:170},()=>({x:innerWidth/2,y:innerHeight*.42,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,
-    w:4+Math.random()*6,h:8+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:colors[Math.random()*3|0],star:Math.random()<.15}));
+  c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+  const colors=["#ff2e4d","#14d07a","#ffc94a","#f7f9fa"];
+  const P=Array.from({length:170},()=>({x:innerWidth/2,y:innerHeight*.38,vx:(Math.random()-.5)*15,vy:-Math.random()*15-4,
+    w:3+Math.random()*4,h:8+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:colors[Math.random()*4|0],star:Math.random()<.18}));
   const t0=performance.now();
   (function f(t){
     const k=(t-t0)/1000; x.clearRect(0,0,innerWidth,innerHeight);
-    P.forEach(p=>{ p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
-      x.save(); x.globalAlpha=Math.max(0,1-k/3.2); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c;
-      if(p.star){ x.beginPath(); for(let j=0;j<8;j++){const a=j*Math.PI/4, rr=j%2?2:6; x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);} x.fill(); }
+    P.forEach(p=>{ p.vy+=.33; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+      x.save(); x.globalAlpha=Math.max(0,1-k/3.4); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.star?"#ffc94a":p.c;
+      if(p.star){ x.beginPath(); for(let j=0;j<8;j++){const a=j*Math.PI/4, rr=j%2?1.8:6; x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);} x.fill(); }
       else x.fillRect(-p.w/2,-p.h/2,p.w,p.h);
       x.restore(); });
-    if(k<3.2) requestAnimationFrame(f); else x.clearRect(0,0,innerWidth,innerHeight);
+    if(k<3.4) requestAnimationFrame(f); else x.clearRect(0,0,innerWidth,innerHeight);
   })(t0);
 }
 
