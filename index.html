@@ -62,6 +62,55 @@ p{text-wrap:pretty}
   border-radius:var(--r-btn);border:1px solid transparent}
 .nav-links a[aria-current="page"]{border-color:var(--divider-strong)}
 .nav .crumb{display:inline-flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-decoration:none}
+.nav .right{display:flex;align-items:center;gap:12px}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:transparent;border:1px solid var(--divider-strong);
+  border-radius:var(--r-btn);padding:7px 10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.2em}
+.menu-btn .prog{color:var(--emerald)}
+.menu-btn .ico{font-size:14px}
+
+/* ---------- Hoja (menú y reglas) ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(9,9,9,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.sheet-wrap.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow:auto;background:#0e0e10;border-radius:24px 24px 0 0;
+  box-shadow:inset 0 1px 0 rgba(247,249,250,.14),0 -20px 60px -20px rgba(255,46,77,.25);
+  padding:12px 24px calc(28px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .38s var(--ease)}
+.sheet-wrap.show .sheet{transform:none}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:#3a3a3a;margin:0 auto 6px}
+@media(min-width:700px){
+  .sheet{left:50%;right:auto;width:520px;margin-left:-260px;top:50%;bottom:auto;border-radius:24px;transform:translateY(-44%);opacity:0;transition:transform .38s var(--ease),opacity .25s}
+  .sheet-wrap.show .sheet{transform:translateY(-50%);opacity:1}
+}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.sheet-close{background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:6px}
+.menu-item{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer;
+  padding:18px 0;background:none;border:0;border-bottom:1px solid var(--hairline);text-decoration:none}
+.menu-item b{display:block;font-weight:300;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.menu-item .micro{display:block;margin-top:6px}
+.menu-item .go{color:var(--muted);font-size:20px}
+.menu-item[aria-current="page"] b::after{content:" ●";font-size:10px;vertical-align:middle;color:var(--red)}
+.mini-prog{display:flex;gap:4px;margin-top:10px;width:150px}
+.mini-prog i{flex:1;height:2px;background:var(--hairline)}
+.mini-prog i.on{background:var(--emerald);box-shadow:0 0 6px rgba(20,208,122,.6)}
+
+/* ---------- Guirnalda de luces ---------- */
+.garland{position:relative;height:26px;margin-top:18px}
+.garland svg{position:absolute;inset:0;width:100%;height:14px;overflow:visible}
+.bulb{position:absolute;width:7px;height:10px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#2a2a2a}
+.bulb::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:3px;background:#555;border-radius:1px}
+.bulb.on{animation:twinkle 2.4s ease-in-out infinite}
+.bulb.on.r{background:var(--red);box-shadow:0 0 8px 2px rgba(255,46,77,.7)}
+.bulb.on.g{background:var(--emerald);box-shadow:0 0 8px 2px rgba(20,208,122,.6)}
+.bulb.on.y{background:var(--gold);box-shadow:0 0 8px 2px rgba(255,201,74,.7)}
+@keyframes twinkle{50%{opacity:.45;box-shadow:none}}
+
+/* ---------- Ambiente (luces de fondo en vistas internas) ---------- */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.28;animation:drift 16s ease-in-out infinite alternate}
+.ambient i.r{background:radial-gradient(circle,rgba(255,46,77,.9),transparent 70%)}
+.ambient i.g{background:radial-gradient(circle,rgba(20,208,122,.8),transparent 70%)}
+.ambient i.y{background:radial-gradient(circle,rgba(255,201,74,.85),transparent 70%)}
+body.home .ambient{display:none}
 
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;
@@ -80,13 +129,17 @@ p{text-wrap:pretty}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 
 /* ---------- Tarjeta pase de abordar ---------- */
-.card{position:relative;border:1px solid rgba(247,249,250,.2);border-radius:var(--r-card);background:rgba(9,9,9,.85);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:24px;overflow:hidden}
-.card.flat{background:var(--canvas);backdrop-filter:none;-webkit-backdrop-filter:none}
-.tear{position:relative;height:0;border-top:1px dashed var(--hairline-strong);margin:24px -24px}
-.tear::before,.tear::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;
-  background:var(--canvas);border:1px solid rgba(247,249,250,.2)}
-.tear::before{left:-12px} .tear::after{right:-12px}
+/* El contorno es una sombra interior (no border) para que las muescas puedan recortarlo.
+   .ticket recorta dos círculos transparentes reales con mask a la altura de .tear (--ny, calculado en JS),
+   y .tear dibuja solo el arco interior de cada muesca. */
+.card{--line:rgba(247,249,250,.2);position:relative;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-card);
+  background:rgba(9,9,9,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:24px;overflow:hidden}
+.card.flat{background:rgba(9,9,9,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card.ticket{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.tear{position:relative;height:0;border-top:1px dashed var(--hairline-strong);margin:24px 0}
+.tear::before,.tear::after{content:"";position:absolute;top:-13.5px;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--line, rgba(247,249,250,.2));background:transparent}
+.tear::before{left:-37px} .tear::after{right:-37px}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .grid3>div:last-child{text-align:right}
@@ -133,7 +186,7 @@ p{text-wrap:pretty}
 .rule{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--hairline)}
 .rule .n{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;color:var(--muted);padding-top:4px}
 .rule p{font-size:17px;font-weight:300}
-.itinerary{margin-top:56px}
+.itinerary{margin-top:32px}
 .track{position:relative;display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
 .track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hairline-strong)}
 .track .fill{position:absolute;left:0;top:50%;height:1px;background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
@@ -149,18 +202,28 @@ p{text-wrap:pretty}
 .progress i{flex:1;height:2px;border-radius:2px;background:var(--hairline)}
 .progress i.on{background:var(--emerald);box-shadow:0 0 6px rgba(20,208,122,.6)}
 .itin{position:relative;display:grid;gap:16px;padding-left:40px}
-.itin::before{content:"";position:absolute;left:10px;top:28px;bottom:28px;width:1px;background:var(--hairline-strong)}
-.stop{position:relative;display:block;text-decoration:none;border:1px solid var(--hairline-strong);border-radius:var(--r-card);
-  padding:22px;transition:border-color .18s,transform .12s ease-out}
+.itin::before{content:"";position:absolute;left:10.5px;top:28px;bottom:28px;width:1px;background:rgba(247,249,250,.18)}
+.stop-row{position:relative}
+.stop{position:relative;display:block;text-decoration:none;border-radius:var(--r-card);padding:22px;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 0 0 1px var(--hairline-strong);background:rgba(9,9,9,.72);transition:transform .12s ease-out}
 .stop:active{transform:scale(.99)}
-.stop .node{position:absolute;left:-40px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+.stop-row .node{position:absolute;z-index:2;left:-40px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
   background:var(--canvas);border:1px dashed var(--divider-strong);color:var(--canvas)}
-.stop.done .node{background:var(--emerald);border:0}
-.stop.current{background:rgba(247,249,250,.04)}
-.stop.current .node{border:1.5px solid var(--pink);box-shadow:0 0 0 4px rgba(255,46,77,.18),0 0 14px rgba(255,46,77,.5)}
-.stop.current .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.stop.locked{opacity:.5;pointer-events:none}
-.stop .ghost{position:absolute;right:12px;bottom:-14px;font-size:84px;font-weight:300;letter-spacing:-.04em;line-height:1;color:rgba(247,249,250,.05);pointer-events:none}
+.stop-row.done .node{background:var(--emerald);border:0;box-shadow:0 0 12px rgba(20,208,122,.55)}
+.stop-row.current .node{border:1.5px solid var(--red);box-shadow:0 0 0 4px rgba(255,46,77,.18),0 0 16px rgba(255,46,77,.6)}
+.stop-row.current .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:twinkle 1.6s ease-in-out infinite}
+.vbulbs{position:absolute;left:-33px;top:calc(50% + 18px);height:calc(50% - 10px);display:flex;flex-direction:column;justify-content:space-around;z-index:1}
+.vbulbs .bulb{position:relative;margin-left:0;transform:rotate(90deg)}
+.stop.done{box-shadow:inset 0 0 0 1px rgba(20,208,122,.32);
+  background:radial-gradient(110% 90% at 0% 0%,rgba(20,208,122,.12),transparent 60%),rgba(9,9,9,.72)}
+.stop.current{box-shadow:inset 0 0 0 1px rgba(255,46,77,.55),0 0 36px -10px rgba(255,46,77,.6);
+  background:radial-gradient(100% 90% at 100% 0%,rgba(255,46,77,.24),transparent 65%),radial-gradient(60% 50% at 0% 100%,rgba(255,201,74,.08),transparent 70%),rgba(9,9,9,.8)}
+.stop.locked{box-shadow:none;border:1px dashed var(--divider);background:transparent}
+.stop-row.locked{opacity:.55;pointer-events:none}
+.stop .ghost{position:absolute;z-index:-1;right:10px;bottom:-26px;font-size:104px;font-weight:300;letter-spacing:-.05em;line-height:1;
+  color:rgba(247,249,250,.06);pointer-events:none}
+.stop.done .ghost{color:rgba(20,208,122,.12)}
+.stop.current .ghost{color:rgba(255,46,77,.2)}
 .stop h3{font-size:19px;font-weight:400;letter-spacing:-.01em;margin:12px 0 6px}
 .stop .meta{color:var(--muted);font-size:15px}
 .stop .btn{margin-top:16px;position:relative}
@@ -192,7 +255,10 @@ p{text-wrap:pretty}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .hint-card{margin-top:16px}
 .hint-card.locked p{color:var(--muted)}
-.hint-card.open{border-color:rgba(255,201,74,.45)}
+.hint-card.open{--line:rgba(255,201,74,.45);background:radial-gradient(90% 80% at 100% 0%,rgba(255,201,74,.10),transparent 65%),rgba(9,9,9,.92)}
+.ch-card{background:radial-gradient(90% 55% at 100% 0%,rgba(255,46,77,.16),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(20,208,122,.07),transparent 70%),rgba(9,9,9,.85)}
+.ch-card.solved{--line:rgba(20,208,122,.45)}
+.field:focus{box-shadow:0 0 0 4px rgba(255,46,77,.14)}
 .hint-card.open p{color:var(--text)}
 .hint-card p{margin-top:10px;font-weight:300}
 
@@ -243,7 +309,7 @@ p{text-wrap:pretty}
 .voucher.redeemed .amount{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .voucher.redeemed .note{color:var(--muted)}
 .redeemed-seal{font-family:var(--font-mono);font-weight:500;font-size:9px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold);padding:5px 8px;transform:rotate(-3deg)}
-.voucher.empty{border-style:dashed;text-align:center;color:var(--muted);padding:28px;text-decoration:none;display:block}
+.voucher.empty{box-shadow:none;border:1px dashed var(--hairline-strong);text-align:center;color:var(--muted);padding:28px;text-decoration:none;display:block}
 .best{margin-top:24px}
 .best .big{font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
 table.records{width:100%;border-collapse:collapse;margin-top:24px}
@@ -285,7 +351,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 1
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true">
+  <i class="r" style="width:340px;height:340px;left:-170px;top:18%"></i>
+  <i class="y" style="width:260px;height:260px;right:-130px;top:-60px;animation-delay:-5s"></i>
+  <i class="g" style="width:300px;height:300px;right:-160px;top:55%;animation-delay:-9s"></i>
+  <i class="y" style="width:200px;height:200px;left:-80px;bottom:-60px;animation-delay:-3s"></i>
+</div>
 <nav class="nav" aria-label="Principal"><div class="wrap" id="navbar"></div></nav>
+<div class="sheet-wrap" id="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="Menú" id="sheet"></div></div>
 <main id="app"></main>
 <footer>
   <div class="wrap">
@@ -362,6 +435,7 @@ const P = {
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 17M8 15.5L20 7"/>',
   plane:'<path d="M3 13.5l7-1.5 4-8 2 .5-1.5 7.5 5.5-1 1 2-6 2.5-1.5 5-2-.5.5-4.5-6.5 1z"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
 };
 const icon = (n, cls="ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
@@ -374,16 +448,91 @@ function barcode(seed, h=34){
 /* ============ Router ============ */
 const app = document.getElementById("app");
 const navbar = document.getElementById("navbar");
+let currentPage = "home";
 function setNav(page, i){
-  if (page==="reto") {
-    navbar.innerHTML = `<a class="crumb" href="#/retos">${icon("back")} ESCALAS</a><span class="micro on" style="letter-spacing:.2em">ESCALA ${pad(i)} / ${String(R.length).padStart(2,"0")}</span>`;
-  } else {
-    navbar.innerHTML = `<a class="brand" href="#/">Vuelo 24·12<small>NAVIDAD</small></a>
-      <div class="nav-links"><a href="#/retos" ${page==="retos"?'aria-current="page"':""}>RETOS</a><a href="#/bonos" ${page==="bonos"?'aria-current="page"':""}>BONOS</a></div>`;
-  }
+  currentPage = page;
+  const done = R.filter(solved).length;
+  const menu = `<button class="menu-btn" id="menu-btn" aria-haspopup="dialog">${icon("menu")} MENÚ${page==="reto"?"":` <span class="prog">${done}/${R.length}</span>`}</button>`;
+  navbar.innerHTML = page==="reto"
+    ? `<a class="crumb" href="#/retos">${icon("back")} ESCALAS</a><div class="right"><span class="micro on">${pad(i)}/${String(R.length).padStart(2,"0")}</span>${menu}</div>`
+    : `<a class="brand" href="#/">Vuelo 24·12<small>NAVIDAD</small></a>${menu}`;
+  document.getElementById("menu-btn").onclick = () => openSheet(menuHTML(), "Menú");
 }
+
+/* ============ Hoja: menú y reglas ============ */
+const sheetWrap = document.getElementById("sheet-wrap"), sheet = document.getElementById("sheet");
+let lastFocus = null;
+function openSheet(html, label){
+  lastFocus = document.activeElement;
+  sheet.setAttribute("aria-label", label);
+  sheet.innerHTML = `<div class="grab"></div>${html}`;
+  sheetWrap.classList.add("show");
+  sheet.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+  sheet.querySelectorAll("[data-rules]").forEach(b=>b.onclick=()=>openSheet(rulesHTML(), "Reglas"));
+  layoutTickets();
+  (sheet.querySelector(".sheet-close")||sheet).focus({preventScroll:true});
+}
+function closeSheet(){ if(!sheetWrap.classList.contains("show")) return; sheetWrap.classList.remove("show"); lastFocus?.focus?.({preventScroll:true}); }
+sheetWrap.addEventListener("click", e => { if (e.target===sheetWrap) closeSheet(); });
+addEventListener("keydown", e => { if (e.key==="Escape") closeSheet(); });
+
+function menuHTML(){
+  const done = R.filter(solved).length;
+  const won = R.filter(solved), earned = won.reduce((a,r)=>a+r.bono,0);
+  const avail = won.filter(r=>!state.retos[r.id].redeemedAt).reduce((a,r)=>a+r.bono,0);
+  const cur = currentPage;
+  return `<div class="sheet-head"><span class="micro on"><span class="sparkle">✦</span>&nbsp; Vuelo 24·12</span><button class="sheet-close" data-close aria-label="Cerrar menú">${icon("x")}</button></div>
+    ${garland(14, done/R.length)}
+    <nav aria-label="Menú">
+      <a class="menu-item" href="#/" ${cur==="home"?'aria-current="page"':""}><span><b>Inicio</b><span class="micro">Tu pase de abordar</span></span><span class="go">→</span></a>
+      <a class="menu-item" href="#/retos" ${cur==="retos"||cur==="reto"?'aria-current="page"':""}><span><b>Escalas</b><span class="micro">${done} de ${R.length} completadas</span>
+        <span class="mini-prog">${R.map(r=>`<i class="${solved(r)?"on":""}"></i>`).join("")}</span></span><span class="go">→</span></a>
+      <a class="menu-item" href="#/bonos" ${cur==="bonos"?'aria-current="page"':""}><span><b>Bonos</b><span class="micro">Disponible <span class="money">${cop(avail)}</span> · Ganado <span class="money">${cop(earned)}</span></span></span><span class="go">→</span></a>
+      <button class="menu-item" data-rules><span><b>Reglas</b><span class="micro">Cómo funciona el viaje</span></span><span class="go">→</span></button>
+      ${allDone()?`<a class="menu-item" href="#/llegada" ${cur==="llegada"?'aria-current="page"':""}><span><b>Llegada</b><span class="micro ok">Destino alcanzado</span></span><span class="go">→</span></a>`:""}
+    </nav>`;
+}
+function rulesHTML(boardHref){
+  return `<div class="sheet-head"><span class="micro on"><span class="sparkle">✦</span>&nbsp; Antes de abordar</span><button class="sheet-close" data-close aria-label="Cerrar reglas">${icon("x")}</button></div>
+    <h2 class="stamp" style="margin-top:18px">Reglas</h2>
+    ${garland(14, 1)}
+    <div class="rules" style="margin-top:10px">
+      <div class="rule"><span class="n">01</span><p>Cada reto es una escala del viaje. Se abren en orden.</p></div>
+      <div class="rule"><span class="n">02</span><p>Cada reto resuelto te da un bono de compra en pesos.</p></div>
+      <div class="rule"><span class="n">03</span><p>Puedes intentar todas las veces que quieras, pero cada intento queda en tu récord. Después del tercer fallo aparece una pista.</p></div>
+      <div class="rule"><span class="n">04</span><p>Algunas pistas están escondidas en la casa como un código QR: abre la cámara y escanéalo.</p></div>
+    </div>
+    ${boardHref ? `<a class="btn btn-red block" style="margin-top:24px" href="${boardHref}">Abordar →</a>`
+                : `<button class="btn block" style="margin-top:24px" data-close>Entendido</button>`}`;
+}
+
+/* Guirnalda: n luces sobre un cable con curvas; se encienden según el progreso (0–1) */
+function garland(n, lit=1){
+  const colors=["r","g","y"], on=Math.round(n*lit);
+  let d="M0 2", bulbs="";
+  for(let k=0;k<n;k++){ const x0=k*100/n, x1=(k+1)*100/n, xm=(x0+x1)/2;
+    d+=` Q${xm} 14 ${x1} 2`;
+    bulbs+=`<span class="bulb ${k<on?"on":""} ${colors[k%3]}" style="left:${xm}%;top:9px;animation-delay:${(k*0.37)%2.4}s"></span>`; }
+  return `<div class="garland" aria-hidden="true"><svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="rgba(247,249,250,.28)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${bulbs}</div>`;
+}
+
+/* Muescas de ticket: ubica el recorte a la altura de la línea punteada */
+function layoutTickets(){
+  document.querySelectorAll(".card .tear").forEach(t=>{
+    const c=t.closest(".card"), y=(t.offsetTop+.5)+"px";
+    const hole = x => `radial-gradient(circle 12px at ${x} ${y},#0000 calc(100% - .5px),#000 100%)`;
+    const m = `${hole("0")},${hole("100%")}`;
+    c.classList.add("ticket");
+    // Se escribe la máscara completa (no solo una variable) para forzar el repintado en Chrome/Safari
+    c.style.webkitMaskImage = m; c.style.maskImage = m;
+  });
+}
+addEventListener("resize", layoutTickets);
+document.fonts?.ready.then(layoutTickets);
+
 function route(){
   stopScan();
+  closeSheet();
   document.getElementById("celebrate").classList.remove("show");
   const h = location.hash || "#/";
   const [, page, id] = h.split("/");
@@ -395,7 +544,9 @@ function route(){
   else if (page==="llegada") { setNav("llegada"); html = viewArrival(); }
   else { setNav("home"); html = viewLanding(); }
   app.innerHTML = `<div class="view">${html}</div>`;
+  document.body.classList.toggle("home", currentPage==="home" || currentPage==="llegada");
   window.scrollTo({top:0});
+  layoutTickets();
   bind(page, idx);
 }
 addEventListener("hashchange", route);
@@ -470,41 +621,36 @@ function viewLanding(){
         </div>
         <div class="tear"></div>
         <div class="bar-row">${barcode("vuelo2412")}<span class="micro">${esc(CONFIG.codigoVuelo)}</span></div>
-        <a class="btn btn-red block" style="margin-top:22px" href="${href}">${label} →</a>
+        ${allDone() ? `<a class="btn btn-red block" style="margin-top:22px" href="${href}">${label} →</a>`
+                    : `<button class="btn btn-red block" style="margin-top:22px" id="board" data-href="${href}">${label} →</button>`}
       </article>
+      ${track()}
+      <button class="btn btn-quiet block" style="margin-top:8px;font-size:14px" id="rules-link">Ver las reglas del viaje</button>
     </div>
-  </section>
-  <section class="section"><div class="wrap">
-    <h2 class="stamp">Reglas</h2>
-    <div class="rules">
-      <div class="rule"><span class="n">01</span><p>Cada reto es una escala del viaje. Se abren en orden.</p></div>
-      <div class="rule"><span class="n">02</span><p>Cada reto resuelto te da un bono de compra en pesos.</p></div>
-      <div class="rule"><span class="n">03</span><p>Puedes intentar todas las veces que quieras, pero cada intento queda en tu récord. Después del tercer fallo aparece una pista.</p></div>
-      <div class="rule"><span class="n">04</span><p>Algunas pistas están escondidas en la casa como un código QR: abre la cámara y escanéalo.</p></div>
-    </div>
-    ${track()}
-  </div></section>`;
+  </section>`;
 }
 
 function viewList(){
   const done = R.filter(solved).length, cur = R.findIndex(r=>!solved(r));
   const earned = R.filter(solved).reduce((a,r)=>a+r.bono,0);
   return `<div class="wrap">
-    <header class="head"><h1 class="stamp">Escalas</h1>
-      <p class="lead">${done} de ${R.length} completadas. ${allDone()?"¡Llegaste al destino!":"La siguiente te está esperando."}</p>
-      <div class="progress" aria-hidden="true">${R.map(r=>`<i class="${solved(r)?"on":""}"></i>`).join("")}</div>
+    <header class="head"><span class="micro gold">✦ Itinerario de Navidad</span><h1 class="stamp" style="margin-top:12px">Escalas</h1>
+      <p class="lead">${done} de ${R.length} completadas. ${allDone()?"¡Llegaste al destino!":"Cada escala que resuelves enciende más luces."}</p>
+      ${garland(16, done/R.length)}
     </header>
     <div class="itin">
       ${R.map((r,i)=>{
         const s = state.retos[r.id]||{attempts:0};
         const st = solved(r) ? "done" : !unlocked(i) ? "locked" : i===cur ? "current" : "";
-        if (st==="locked") return `<div class="stop locked" aria-disabled="true"><span class="node"></span><span class="ghost">${pad(i)}</span>
-          <span class="lock">${icon("lock")}</span><h3 style="margin-top:0">Escala ${pad(i)}</h3><p class="meta">Bloqueado</p></div>`;
+        const bulbs = i<R.length-1 ? `<span class="vbulbs" aria-hidden="true">${[0,1,2].map(k=>`<span class="bulb ${st==="done"?"on":""} ${["r","g","y"][(i+k)%3]}" style="animation-delay:${((i*3+k)*.41)%2.4}s"></span>`).join("")}</span>` : "";
+        if (st==="locked") return `<div class="stop-row locked">${bulbs}<span class="node"></span><div class="stop locked" aria-disabled="true"><span class="ghost">${pad(i)}</span>
+          <span class="lock">${icon("lock")}</span><h3 style="margin-top:0">Escala ${pad(i)}</h3><p class="meta">Bloqueado</p></div></div>`;
         const meta = st==="done" ? `Completado en ${plural(s.attempts,"intento","intentos")}${s.attempts===1?' <span class="sparkle">★</span>':""} · Premio <span class="money">${cop(r.bono)}</span>`
           : `${s.attempts?plural(s.attempts,"intento","intentos")+" hasta ahora":"Disponible"} · Premio <span class="money">${cop(r.bono)}</span>`;
-        return `<a class="stop ${st}" href="#/reto/${r.id}"><span class="node">${st==="done"?icon("check"):""}</span><span class="ghost">${pad(i)}</span>
+        return `<div class="stop-row ${st}">${bulbs}<span class="node">${st==="done"?icon("check"):""}</span>
+          <a class="stop ${st}" href="#/reto/${r.id}"><span class="ghost">${pad(i)}</span>
           <span class="tag">${typeLabel[r.type]}</span><h3>${esc(r.title)}</h3><p class="meta">${meta}</p>
-          ${st==="current"?`<span class="btn btn-sm" style="border-color:var(--text);background:transparent">Ir a la escala →</span>`:""}</a>`;
+          ${st==="current"?`<span class="btn btn-sm" style="border-color:var(--text);background:transparent">Ir a la escala →</span>`:""}</a></div>`;
       }).join("")}
     </div>
     <p class="micro foot-sum">Ganado ${cop(earned)} · Por ganar ${cop(total-earned)}</p>
@@ -536,10 +682,11 @@ function viewChallenge(i){
   return `<div class="wrap">
     <header class="ch-head">
       <div class="row-between"><span class="tag">${typeLabel[r.type]}</span><span class="micro">Premio · <span class="money">${cop(r.bono)}</span> COP</span></div>
-      <h1 class="stamp">Escala ${pad(i)}</h1>
+      <h1 class="stamp">Escala ${pad(i)} <span class="sparkle" style="font-size:.5em;vertical-align:.5em;letter-spacing:0">✦</span></h1>
       <p class="title">${esc(r.title)}</p>
+      ${garland(16, R.filter(solved).length/R.length)}
     </header>
-    <article class="card" id="card">
+    <article class="card ch-card ${done?"solved":""}" id="card">
       <span class="micro">Instrucción de vuelo</span>
       <p class="instruction">${esc(r.prompt)}</p>
       <div class="divider" style="margin-top:20px"></div>
@@ -651,6 +798,10 @@ function viewOrganizer(){
 
 /* ============ Interacción ============ */
 function bind(page, i){
+  const board = document.getElementById("board");
+  if (board) board.onclick = () => openSheet(rulesHTML(board.dataset.href), "Reglas");
+  const rl = document.getElementById("rules-link");
+  if (rl) rl.onclick = () => openSheet(rulesHTML(), "Reglas");
   if (location.hash.startsWith("#organizador")) {
     const b = document.getElementById("reset");
     b.onclick = () => {
@@ -751,7 +902,7 @@ function celebrate(r){
       ${next ? `<a class="btn btn-red" href="#/reto/${next.id}">Siguiente escala →</a>` : `<a class="btn btn-red" href="#/llegada">Ver tu llegada →</a>`}
       <a class="btn btn-glass" href="#/bonos">Ver mis bonos</a>
     </div>`;
-  el.classList.add("show"); el.scrollTop=0;
+  el.classList.add("show"); el.scrollTop=0; layoutTickets();
   el.querySelector(".actions a").focus({preventScroll:true});
   if (navigator.vibrate) navigator.vibrate([40,60,40,60,120]);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) confetti();
