@@ -365,6 +365,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 1
 .hero.has-sleigh .streak{display:none}
 
 .view{animation:viewIn .28s var(--ease)}
+.view.gsap{animation:none}
+/* Nivel 2: microinteracciones */
+.btn-red.breathe{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 44px rgba(255,46,77,.62),0 0 2px rgba(255,46,77,.9)}}
+.sheet-wrap.gsap .sheet{transition:none}
+.ch-card .flash{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;z-index:3;
+  box-shadow:inset 0 0 0 1.5px rgba(255,46,77,.95),inset 0 0 60px rgba(255,46,77,.28),0 0 46px rgba(255,46,77,.45)}
+.hint-card{position:relative;overflow:hidden}
+.hint-card .micro{display:inline-block}
+.hint-card .sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;z-index:2;
+  background:linear-gradient(100deg,transparent,rgba(255,201,74,.0) 20%,rgba(255,236,170,.55) 50%,rgba(255,201,74,0) 80%,transparent);
+  mix-blend-mode:screen;transform:translateX(-120%) skewX(-12deg)}
+@media(prefers-reduced-motion:reduce){.btn-red.breathe{animation:none}}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -505,12 +518,23 @@ function openSheet(html, label){
   sheet.querySelectorAll("[data-rules]").forEach(b=>b.onclick=()=>openSheet(rulesHTML(), "Reglas"));
   layoutTickets();
   if (canAnimate()) {
+    if (isPhone()) { sheetWrap.classList.add("gsap"); gsap.killTweensOf(sheet);
+      gsap.fromTo(sheet, {yPercent:100}, {yPercent:0, duration:.7, ease:"back.out(1.15)"}); }
     animateGarlands(sheet, .35);
     fx.push(gsap.from(sheet.querySelectorAll(".menu-item, .rule, .sheet .btn"), {y:14, opacity:0, stagger:.05, duration:.4, delay:.15, ease:"power2.out"}));
   }
   (sheet.querySelector(".sheet-close")||sheet).focus({preventScroll:true});
 }
-function closeSheet(){ if(!sheetWrap.classList.contains("show")) return; sheetWrap.classList.remove("show"); lastFocus?.focus?.({preventScroll:true}); }
+const isPhone = () => matchMedia("(max-width:699px)").matches;
+function closeSheet(){
+  if(!sheetWrap.classList.contains("show")) return;
+  sheetWrap.classList.remove("show");
+  if (sheetWrap.classList.contains("gsap") && window.gsap) {
+    gsap.killTweensOf(sheet);
+    gsap.to(sheet, {yPercent:100, duration:.3, ease:"power2.in", onComplete(){ gsap.set(sheet,{clearProps:"transform"}); sheetWrap.classList.remove("gsap"); }});
+  }
+  lastFocus?.focus?.({preventScroll:true});
+}
 sheetWrap.addEventListener("click", e => { if (e.target===sheetWrap) closeSheet(); });
 addEventListener("keydown", e => { if (e.key==="Escape") closeSheet(); });
 
@@ -604,13 +628,30 @@ function route(){
   bind(page, idx);
   if (TEST) app.insertAdjacentHTML("beforeend", `<div class="test-badge">Modo prueba · todo abierto</div>`);
   if (canAnimate()) {
+    viewIntro();
     animateGarlands(app);
     if (currentPage==="home") landingIntro();
     if (currentPage==="retos") listProgress();
   }
+  app.querySelector("#board, #form .btn-red, #cam")?.classList.add("breathe");
   if (currentPage==="home" || currentPage==="llegada") heroSleigh();
 }
 addEventListener("hashchange", route);
+
+/* Entrada escalonada de cada vista (la landing tiene su propia coreografía) */
+function viewIntro(){
+  const view = app.querySelector(".view"); if (!view || currentPage==="home") return;
+  view.classList.add("gsap");
+  const parts = [...view.querySelectorAll(":scope > .wrap > header > *, :scope > .wrap > :not(header):not(.stops), .hero > .wrap > *")]
+    .filter(el => !el.classList.contains("garland"));
+  fx.push(gsap.from(parts, {y:16, opacity:0, duration:.55, stagger:.06, ease:"power3.out", clearProps:"transform,opacity"}));
+}
+
+/* Rebote elástico al soltar cualquier botón */
+addEventListener("pointerup", e => {
+  const b = e.target.closest?.(".btn, .opt, .menu-btn"); if (!b || !canAnimate() || b.disabled) return;
+  gsap.fromTo(b, {scale:.95}, {scale:1, duration:.6, ease:"elastic.out(1,.45)", clearProps:"transform"});
+});
 
 /* ============ Piezas compartidas ============ */
 const bokeh = () => `<div class="bokeh" aria-hidden="true">
@@ -969,10 +1010,37 @@ function check(r, value, optBtn){
   fb.textContent = r.type==="qr" ? "Ese código no es el de esta escala. Sigue buscando." : ["Casi… intenta otra vez.","Mmm, no es esa.","Respira y vuelve a intentar."][s.attempts%3];
   if (optBtn){ optBtn.classList.add("wrong"); if(!optBtn.querySelector(".x")) optBtn.insertAdjacentHTML("beforeend",`<span class="x">${icon("x")}</span>`); }
   const ans=document.getElementById("ans"); if(ans){ ans.classList.add("err"); ans.select(); }
-  const card=document.getElementById("card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  const card=document.getElementById("card");
+  if (canAnimate()) wrongFx(card, optBtn);
+  else { card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
   if (navigator.vibrate) navigator.vibrate(60);
   const helper=document.getElementById("helper"); if(helper) helper.textContent=helperText(r);
-  const hb=document.getElementById("hintbox"); if(hb) hb.innerHTML=hintCard(r);
+  const hb=document.getElementById("hintbox");
+  if (hb){ const wasLocked = !!hb.querySelector(".hint-card.locked"); hb.innerHTML=hintCard(r);
+    if (canAnimate()) wasLocked && hb.querySelector(".hint-card.open") ? hintUnlockFx(hb) : gsap.fromTo(hb.querySelector(".hint-card .micro:last-child"), {scale:1.25, color:"#ffc94a"}, {scale:1, color:"", duration:.5, ease:"back.out(3)", clearProps:"all"}); }
+}
+/* Fallo: sacudida que se amortigua, borde rojo que parpadea y el contador de intentos que salta */
+function wrongFx(card, optBtn){
+  let flash = card.querySelector(".flash"); if (!flash){ flash=document.createElement("span"); flash.className="flash"; card.appendChild(flash); }
+  gsap.killTweensOf([card, flash]);
+  gsap.timeline({onComplete:()=>{ card.style.transform=""; card.style.translate=""; }})
+    .to(card, {keyframes:{x:[0,-12,10,-7,5,-2,0], easeEach:"power1.inOut"}, duration:.5, clearProps:"transform"})
+    .fromTo(flash, {opacity:1}, {opacity:0, duration:.9, ease:"power2.out"}, 0)
+    .fromTo("#att", {scale:1.7, color:"#ff2e4d", transformOrigin:"0% 50%"}, {scale:1, color:"", duration:.6, ease:"back.out(3)", clearProps:"all"}, .05);
+  if (optBtn) gsap.fromTo(optBtn, {x:-8}, {x:0, duration:.6, ease:"elastic.out(1,.3)", clearProps:"transform"});
+}
+/* Pista desbloqueada: la tarjeta se abre, un destello dorado la recorre y el texto aparece palabra por palabra */
+function hintUnlockFx(hb){
+  const card = hb.querySelector(".hint-card"), p = card.querySelector("p");
+  const sweep = document.createElement("span"); sweep.className="sweep"; card.appendChild(sweep);
+  const tl = gsap.timeline({onComplete:()=>sweep.remove()});
+  tl.from(card, {height:0, paddingTop:0, paddingBottom:0, opacity:0, duration:.6, ease:"power3.out", clearProps:"height,paddingTop,paddingBottom,opacity"})
+    .fromTo(card, {boxShadow:"inset 0 0 0 1px rgba(255,201,74,1), 0 0 50px rgba(255,201,74,.5)"}, {boxShadow:"inset 0 0 0 1px rgba(255,201,74,.45), 0 0 0 rgba(255,201,74,0)", duration:1.4, ease:"power2.out", clearProps:"boxShadow"}, .3)
+    .fromTo(sweep, {xPercent:-120}, {xPercent:330, duration:1.1, ease:"power2.inOut"}, .35)
+    .from(card.querySelector(".gold"), {scale:0, rotate:-90, duration:.6, ease:"back.out(2.5)"}, .45);
+  if (window.SplitText) tl.from(SplitText.create(p, {type:"words"}).words, {opacity:0, y:8, filter:"blur(4px)", stagger:.04, duration:.4}, .6);
+  setTimeout(()=>hb.scrollIntoView({behavior:"smooth", block:"center"}), 250);
+  fx.push(tl);
 }
 
 /* ============ Cámara / QR ============ */
