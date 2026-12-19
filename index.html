@@ -392,6 +392,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 1
   box-shadow:inset 0 0 0 1.5px rgba(255,46,77,.95),inset 0 0 60px rgba(255,46,77,.28),0 0 46px rgba(255,46,77,.45)}
 .hint-card{position:relative;overflow:hidden}
 .hint-card .micro{display:inline-block}
+.instruction.prueba{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--gold)}
 .hint-card .sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;z-index:2;
   background:linear-gradient(100deg,transparent,rgba(255,201,74,.0) 20%,rgba(255,236,170,.55) 50%,rgba(255,201,74,0) 80%,transparent);
   mix-blend-mode:screen;transform:translateX(-120%) skewX(-12deg)}
@@ -458,25 +459,34 @@ const CONFIG = {
   // MODO PRUEBA: todas las escalas abiertas y cualquier respuesta es válida
   // (escribe «fallo» para simular un error y ver la pista). ¡Pon false antes de regalarla!
   modoPrueba: false,
+  // Cada escala: «prompt» es la adivinanza (su respuesta es el objeto al que debe ir; no se escribe).
+  // La prueba está en ese mismo objeto: un QR escondido (type "qr") o una pregunta de observación
+  // («prueba»), que solo aparece cuando toca «Ya llegué». «destino» se revela al resolver la escala.
   retos: [
-    { id:"r1", title:"El reloj del árbol", type:"texto", origen:"Sala", destino:"Árbol",
-      prompt:"Tengo agujas pero no coso, tengo números pero no soy teléfono. ¿Qué soy?",
-      answers:["reloj","un reloj","el reloj"], hint:"Lo miras cada mañana para no llegar tarde.",
+    { id:"r1", title:"Primer destello", type:"qr", origen:"Apto", destino:"Cuarto de maquillaje",
+      prompt:"Copio todo lo que haces, pero al revés; si me sonríes, te sonrío. Búscame donde te arreglas cada mañana.",
+      answers:["VN-QR-ESPEJO"], hint:"Mírate al espejo del cuarto de maquillaje: el código está en su borde.",
       bono:50000, bonoNote:"Para un café y algo dulce" },
-    { id:"r2", title:"Nuestra primera cita", type:"opciones", origen:"Árbol", destino:"Cocina",
-      prompt:"¿Dónde fue nuestra primera cita?",
-      options:["En un café","En el cine","En un parque","En un restaurante"], answers:["En un café"],
-      hint:"Había olor a espresso…", bono:80000, bonoNote:"Para el libro que quieras" },
-    { id:"r3", title:"La pista escondida", type:"qr", origen:"Cocina", destino:"Cuarto",
-      prompt:"Busca el QR donde duermen los calcetines. Escanéalo o escribe el código impreso debajo.",
-      answers:["VN-QR-CALCETINES"], hint:"Revisa el cajón de arriba.",
+    { id:"r2", title:"Hacia abajo", type:"texto", origen:"Cuarto de maquillaje", destino:"Escalera de emergencia",
+      prompt:"Nadie me usa cuando todo está bien; tengo muchos escalones y un letrero verde que corre. Bájame un solo piso.",
+      prueba:"Ya estás en el piso de abajo. ¿Qué número está pintado en la puerta?",
+      answers:["CAMBIAR"], /* ← CAMBIA: número del piso de abajo, ej. "7" */
+      placeholder:"Número del piso", hint:"Sal por la puerta de emergencia del pasillo y baja un piso.",
+      bono:80000, bonoNote:"Para el libro que quieras" },
+    { id:"r3", title:"Vaivén", type:"opciones", origen:"Escalera de emergencia", destino:"Parque infantil",
+      prompt:"Voy y vengo sin salir de mi lugar; si me empujas, te hago volar. Me encuentras donde juegan los niños.",
+      prueba:"Siéntate en el columpio. ¿De qué color es su asiento?",
+      options:["Rojo","Azul","Amarillo","Verde"], answers:["Azul"], /* ← CAMBIA: color real del asiento */
+      hint:"Ve al parque infantil del conjunto y busca el columpio.",
       bono:100000, bonoNote:"Para ropa nueva" },
-    { id:"r4", title:"El código del aniversario", type:"texto", origen:"Cuarto", destino:"Estudio",
-      prompt:"Escribe el código de 4 dígitos: día y mes de nuestro aniversario (DDMM).",
-      answers:["1402"], hint:"Fue en el mes del amor.", bono:120000, bonoNote:"Para una cena para dos", placeholder:"DDMM" },
-    { id:"r5", title:"Última escala", type:"qr", origen:"Estudio", destino:"Sorpresa",
-      prompt:"El último QR está donde guardamos los regalos. Encuéntralo.",
-      answers:["VN-QR-FINAL"], hint:"Arriba, muy arriba.", bono:150000, bonoNote:"Para el gran antojo del año" },
+    { id:"r4", title:"Motor en reposo", type:"qr", origen:"Parque infantil", destino:"Nuestro carro",
+      prompt:"Duermo bajo techo, tengo cuatro ruedas y siempre te llevo a donde quieres ir.",
+      answers:["VN-QR-CARRO"], hint:"Baja al parqueadero y mira nuestro carro por el vidrio delantero: el código está sobre el tablero.",
+      bono:120000, bonoNote:"Para una cena para dos" },
+    { id:"r5", title:"Luces de casa", type:"qr", origen:"Nuestro carro", destino:"El árbol",
+      prompt:"Una vez al año me visto de luces y guardo regalos a mis pies. Vuelve a casa y encuéntrame.",
+      answers:["VN-QR-ARBOL"], hint:"Revisa entre las ramas del árbol de Navidad, a la altura de tus ojos.",
+      bono:150000, bonoNote:"Para el gran antojo del año" },
   ]
 };
 const HINT_AFTER = 3;
@@ -514,6 +524,7 @@ const P = {
   cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 17M8 15.5L20 7"/>',
   plane:'<path d="M3 13.5l7-1.5 4-8 2 .5-1.5 7.5 5.5-1 1 2-6 2.5-1.5 5-2-.5.5-4.5-6.5 1z"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+  pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
 };
 const icon = (n, cls="ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
@@ -863,6 +874,7 @@ function viewChallenge(i){
   if (!r || !unlocked(i)) { setTimeout(()=>location.hash="#/retos"); return ""; }
   const s = rs(r.id), done = solved(r);
   let input;
+  const waiting = !done && r.prueba && !s.arrived;
   if (done) input = `<p class="feedback ok">Ya resolviste esta escala ✓</p><a class="btn btn-red block" style="margin-top:12px" href="#/bonos">Ver mi bono →</a>`;
   else if (r.type==="opciones") input = `<span class="micro field-lbl">Elige una respuesta</span><div class="opts" id="opts">${r.options.map((o,k)=>`<button class="opt" data-v="${esc(o)}"><span class="k">${String.fromCharCode(65+k)}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
   else if (r.type==="qr") input = `
@@ -880,6 +892,8 @@ function viewChallenge(i){
       <input class="field" id="ans" autocapitalize="off" placeholder="${esc(r.placeholder||"Escribe aquí")}">
       <button class="btn btn-red block" style="margin-top:14px">Responder →</button>
     </form>`;
+  if (waiting) input = `<button class="btn btn-red block" id="arrived">${icon("pin")} Ya llegué</button>`;
+  else if (!done && r.prueba) input = `<p class="instruction prueba">${esc(r.prueba)}</p>` + input;
   return `<div class="wrap">
     <header class="ch-head">
       <div class="row-between"><span class="tag">${typeLabel[r.type]}</span><span class="micro">Premio · <span class="money">${cop(r.bono)}</span> COP</span></div>
@@ -893,7 +907,7 @@ function viewChallenge(i){
       <div class="divider" style="margin-top:20px"></div>
       <div class="grid3" style="margin-top:16px">
         <div><span class="micro">Origen</span><span class="val">${esc(r.origen||"—")}</span></div>
-        <div><span class="micro">Destino</span><span class="val">${esc(r.destino||"—")}</span></div>
+        <div><span class="micro">Destino</span><span class="val">${done?esc(r.destino||"—"):"¿?"}</span></div>
         <div><span class="micro">Intentos</span><span class="val num" id="att">${String(s.attempts).padStart(2,"0")}</span></div>
       </div>
       <div class="tear"></div>
@@ -904,11 +918,12 @@ function viewChallenge(i){
     ${r.hint && !done ? `<div id="hintbox">${hintCard(r)}</div>` : ""}
   </div>`;
 }
-const helperText = r => { if (TEST && rs(r.id).attempts < HINT_AFTER) return "Modo prueba: cualquier respuesta vale · escribe «fallo» para simular un error"; const left = HINT_AFTER - rs(r.id).attempts; return left>0 ? `${plural(left,"fallo más","fallos más")} y se desbloquea una pista` : "Pista desbloqueada ↓"; };
+const hintOpen = r => !!rs(r.id).hintAsked || rs(r.id).attempts >= HINT_AFTER;
+const helperText = r => { if (TEST && !hintOpen(r)) return "Modo prueba: cualquier respuesta vale · escribe «fallo» para simular un error"; if (hintOpen(r)) return "Pista desbloqueada ↓"; const left = HINT_AFTER - rs(r.id).attempts; return r.type==="qr" ? "¿No lo encuentras? Pide una pista abajo" : `${plural(left,"fallo más","fallos más")} y se desbloquea una pista`; };
 function hintCard(r){
   const left = HINT_AFTER - rs(r.id).attempts;
-  return left>0
-    ? `<div class="card flat hint-card locked"><div class="row-between"><span class="micro on">Pista de emergencia</span><span class="micro">${icon("lock")} ${plural(left,"intento","intentos")} para verla</span></div><p>Si sigues fallando, aquí aparecerá una pista.</p></div>`
+  return !hintOpen(r)
+    ? `<div class="card flat hint-card locked"><div class="row-between"><span class="micro on">Pista de emergencia</span><span class="micro">${icon("lock")} ${r.type==="qr"?"Cuando la necesites":plural(left,"intento","intentos")+" para verla"}</span></div><p>¿Perdida? Aquí hay una ayuda para encontrar el lugar.</p><button class="btn btn-sm" id="ask-hint" style="margin-top:12px">Pedir pista</button></div>`
     : `<div class="card flat hint-card open"><div class="row-between"><span class="micro on">Pista</span><span class="micro gold">✦ Desbloqueada</span></div><p>${esc(r.hint)}</p></div>`;
 }
 
@@ -1036,6 +1051,13 @@ function bind(page, i){
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(r,b.dataset.v,b));
   const cam = document.getElementById("cam");
   if (cam) cam.onclick = () => startScan(r);
+  const arrived = document.getElementById("arrived");
+  if (arrived) arrived.onclick = () => { rs(r.id).arrived = Date.now(); save(); route(); };
+  const hbox = document.getElementById("hintbox");
+  if (hbox) hbox.onclick = e => { if (!e.target.closest("#ask-hint")) return; rs(r.id).hintAsked = Date.now(); save();
+    const hb=document.getElementById("hintbox"); hb.innerHTML=hintCard(r);
+    const helper=document.getElementById("helper"); if(helper) helper.textContent=helperText(r);
+    if (canAnimate()) hintUnlockFx(hb); };
 }
 
 function check(r, value, optBtn){

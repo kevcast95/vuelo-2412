@@ -1,6 +1,6 @@
 /* Vuelo 24·12 · service worker
    Sube VERSION cada vez que publiques cambios para que el celular descargue la versión nueva. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = "runtime"; // fuentes de Google y Fontshare
 
