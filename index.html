@@ -349,17 +349,19 @@ table.records{width:100%;border-collapse:collapse;margin-top:24px}
 .arrival .dest{font-size:clamp(28px,8vw,40px);font-weight:300;letter-spacing:-.03em}
 .arrival blockquote{margin:28px 0;padding-left:16px;border-left:1px solid var(--hairline-strong);font-size:19px;font-weight:300}
 
-/* ---------- Organizador ---------- */
-.stub{background:#fff;color:#090909;border-radius:var(--r-card);padding:24px;text-align:center;position:relative}
-.stub svg.qr{width:200px;height:200px;margin:14px auto;display:block}
-.stub .micro{color:#555}
-.stub .cut{margin-top:18px;border-top:1px dashed #999;padding-top:10px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:#777}
-.stubs{display:grid;gap:16px;margin:28px 0}
-@media print{
-  .nav,footer,.no-print{display:none!important}
-  body{background:#fff}
-  .stub{break-inside:avoid;border:1px solid #ccc}
-}
+/* ---------- Organizador (hoja de ruta privada) ---------- */
+.org-steps{display:grid;gap:14px;margin:26px 0}
+.org-step{border:1px solid var(--hairline-strong);border-radius:var(--r-card);padding:18px;background:rgba(9,9,9,.72);position:relative;overflow:hidden}
+.org-step.ready{border-color:rgba(20,208,122,.55);background:radial-gradient(90% 70% at 100% 0%,rgba(20,208,122,.10),transparent 70%),rgba(9,9,9,.72)}
+.org-step .place{font-size:20px;font-weight:500;margin:6px 0 2px}
+.org-step .riddle{color:var(--muted);font-size:14px;line-height:1.5;margin-top:8px}
+.org-step dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:14px}
+.org-step dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.org-step dd code{font-family:var(--font-mono);color:var(--gold);letter-spacing:.08em}
+.org-step .check{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer;font-size:14px}
+.org-step .check input{width:20px;height:20px;accent-color:var(--emerald)}
+.org-tools{display:grid;gap:12px}
+
 
 /* ---------- Footer ---------- */
 footer{margin-top:72px;border-top:1px solid var(--hairline)}
@@ -449,7 +451,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 1
    type: "texto" | "opciones" | "qr"
    answers: respuestas aceptadas (no importan mayúsculas ni tildes)
    origen / destino: lugar de la casa donde empieza y termina la escala
-   "qr": answers = texto del QR impreso (ver #organizador)
+   "qr": answers = texto del QR impreso (ver #organizador e imprimir.html)
    ===================================================================== */
 const CONFIG = {
   pasajera: "Mi amor",
@@ -987,25 +989,27 @@ function viewArrival(){
 }
 
 function viewOrganizer(){
-  const qrs = R.map((r,i)=>({r,i})).filter(x=>x.r.type==="qr");
-  setTimeout(()=>loadScript("vendor/qrcode.js").then(()=>{
-    document.querySelectorAll("[data-qr]").forEach(el=>{ const q=qrcode(0,"M"); q.addData(el.dataset.qr); q.make();
-      el.innerHTML=q.createSvgTag({cellSize:6,margin:1,scalable:true}).replace("<svg ",'<svg class="qr" '); });
-  }).catch(()=>document.querySelectorAll("[data-qr]").forEach(el=>el.textContent="No se pudo cargar el generador de QR (sin internet).")));
+  const prep = JSON.parse(localStorage.getItem("vuelo-2412-org")||"{}");
+  const ready = R.filter(r=>prep[r.id]).length;
+  const what = r => r.type==="qr"
+    ? `<dt>Prepara</dt><dd>QR impreso <code>${esc(r.answers[0])}</code></dd>`
+    : `<dt>Pregunta</dt><dd>${esc(r.prueba||"")}</dd><dt>Respuesta</dt><dd><code>${esc(r.answers[0])}</code></dd>`;
   return `<div class="wrap">
-    <header class="head"><span class="micro gold">Modo privado</span><h1 class="stamp" style="margin-top:12px">Organizador</h1>
-      <p class="lead">Imprime estos QR, recórtalos y escóndelos. Esta página no aparece en el menú: ábrela con <code>#organizador</code>.</p></header>
-    <div class="stubs">${qrs.map(({r,i})=>`<div class="stub">
-      <div class="row-between"><span class="micro">✦ Vuelo 24·12</span><span class="micro">Escala ${pad(i)}</span></div>
-      <div data-qr="${esc(r.answers[0])}"></div>
-      <p style="font-weight:500">${esc(r.title)}</p>
-      <p style="font-family:var(--font-mono);font-size:13px;letter-spacing:.12em;margin-top:4px">${esc(r.answers[0])}</p>
-      <div class="cut"><span>${icon("cut")}</span><span>Vuelo 24·12 · Escala ${pad(i)}</span></div></div>`).join("")}</div>
-    <div class="no-print" style="display:grid;gap:12px">
-      <button class="btn block" onclick="print()">Imprimir</button>
+    <header class="head"><span class="micro gold">Solo para ti · no aparece en el menú</span><h1 class="stamp" style="margin-top:12px">Organizador</h1>
+      <p class="lead">La ruta completa con lo que hay que dejar listo en cada lugar. Marca cada escala cuando la prepares.</p>
+      <p class="micro" id="org-count" style="margin-top:14px">${ready} de ${R.length} escalas listas</p></header>
+    <div class="org-steps">${R.map((r,i)=>`<article class="org-step ${prep[r.id]?"ready":""}">
+      <div class="row-between"><span class="tag">${typeLabel[r.type]}</span><span class="micro">Escala ${pad(i)} · ${cop(r.bono)}</span></div>
+      <p class="place">${esc(r.destino)}</p>
+      <p class="riddle">«${esc(r.prompt)}»</p>
+      <dl>${what(r)}<dt>Pista</dt><dd>${esc(r.hint||"—")}</dd></dl>
+      <label class="check"><input type="checkbox" data-prep="${r.id}" ${prep[r.id]?"checked":""}> Ya está listo</label>
+    </article>`).join("")}</div>
+    <div class="org-tools">
+      <a class="btn btn-red block" href="imprimir.html?oscuro" target="_blank" rel="noopener">${icon("qr")} Abrir la hoja de QR para imprimir</a>
       <div class="card flat" id="reset-box">
-        <span class="micro on">Reiniciar todo el progreso</span>
-        <p class="lead" style="margin-top:8px">Borra las escalas resueltas, intentos y bonos guardados en este dispositivo.</p>
+        <span class="micro on">Reiniciar el juego</span>
+        <p class="lead" style="margin-top:8px">Borra las escalas resueltas, intentos y bonos de este celular. Úsalo después de probar, antes de entregárselo.</p>
         <button class="btn block" style="margin-top:16px;border-color:var(--pink);color:var(--pink)" id="reset">Reiniciar</button>
       </div>
     </div>
@@ -1019,6 +1023,11 @@ function bind(page, i){
   const rl = document.getElementById("rules-link");
   if (rl) rl.onclick = () => openSheet(rulesHTML(), "Reglas");
   if (location.hash.startsWith("#organizador")) {
+    document.querySelectorAll("[data-prep]").forEach(c=>c.onchange=()=>{
+      const prep = JSON.parse(localStorage.getItem("vuelo-2412-org")||"{}"); prep[c.dataset.prep]=c.checked;
+      localStorage.setItem("vuelo-2412-org", JSON.stringify(prep));
+      c.closest(".org-step").classList.toggle("ready", c.checked);
+      document.getElementById("org-count").textContent = `${R.filter(r=>prep[r.id]).length} de ${R.length} escalas listas`; });
     const b = document.getElementById("reset");
     b.onclick = () => {
       const box = document.getElementById("reset-box");
