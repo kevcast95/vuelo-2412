@@ -86,6 +86,36 @@ body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;p
 .spares .qr{width:2cm}
 .spares .code{font-size:6.5pt;text-align:left}
 
+
+/* ================= Versión oscura (?oscuro): colores de la app ================= */
+body.dark{--ink:#f7f9fa;--muted:#8a8a8a;--line:#474747;--red:#ff2e4d;--green:#14d07a;--gold:#ffc94a}
+body.dark .sheet{background:#090909;
+  background-image:radial-gradient(40% 25% at 8% 22%,rgba(255,46,77,.16),transparent 70%),radial-gradient(35% 22% at 95% 12%,rgba(255,201,74,.12),transparent 70%),radial-gradient(40% 25% at 90% 70%,rgba(20,208,122,.10),transparent 70%)}
+body.dark .cut::before{background:#090909}
+body.dark .sheet-head{border-color:#474747}
+body.dark .sheet-head b{color:#f7f9fa}
+/* El QR va en una ventana clara: los lectores del celular leen mejor oscuro sobre claro */
+body.dark .qr{background:#fff;border-radius:10px;overflow:hidden;outline:1.5px solid var(--gold);outline-offset:3px}
+body.dark .code{color:var(--gold)}
+body.dark .title{color:#f7f9fa}
+body.dark .tag{border-color:var(--gold);color:var(--gold)}
+body.dark .ticket .inner{background:#111;border-color:#f7f9fa;
+  background-image:radial-gradient(90% 55% at 100% 0%,rgba(255,46,77,.22),transparent 70%)}
+body.dark .ticket .tear{border-color:#6b6b6b}
+body.dark .ticket .tear::before,body.dark .ticket .tear::after{background:#090909;border-color:#f7f9fa}
+body.dark .ornament .ball{border-color:var(--gold);background:radial-gradient(circle at 50% 50%,#111 58%,transparent 58.5%),conic-gradient(from 0deg,var(--red) 0 33.3%,var(--green) 0 66.6%,var(--gold) 0)}
+body.dark .ornament .ball::after{border-color:rgba(255,201,74,.6)}
+body.dark .ornament .cap{border-color:var(--gold);background:repeating-linear-gradient(90deg,var(--gold) 0 3px,#090909 3px 6px)}
+body.dark .ornament .cap::before{border-color:var(--gold)}
+body.dark .dash .card{background:#111;border-color:#f7f9fa;
+  background-image:radial-gradient(80% 45% at 100% 0%,rgba(255,46,77,.22),transparent 70%),radial-gradient(60% 35% at 0% 100%,rgba(20,208,122,.12),transparent 70%)}
+body.dark .dash .band{background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#111 10px 20px)}
+body.dark .dash ol{color:#c9c9c9}
+body.dark .big{color:#f7f9fa}
+body.dark .spares{border-color:#474747}
+body.dark .toolbar button{background:#ff2e4d;border-color:#ff2e4d}
+@media print{body.dark,html:has(body.dark){background:#090909}}
+
 .toolbar{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;font-family:var(--mono);font-size:12px}
 .toolbar button{padding:10px 16px;border-radius:99px;border:1px solid #111;background:#111;color:#fff;cursor:pointer}
 </style>
@@ -153,11 +183,17 @@ body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;p
   </footer>
 </main>
 
-<div class="toolbar no-print"><button onclick="print()">Imprimir</button></div>
+<div class="toolbar no-print"><button id="theme"></button><button onclick="print()">Imprimir</button></div>
 
 <script src="vendor/qrcode.js"></script>
 <script>
 // Los códigos deben coincidir con CONFIG.retos[].answers de index.html.
+// Versión oscura: imprimir.html?oscuro
+const dark = new URLSearchParams(location.search).has("oscuro");
+document.body.classList.toggle("dark", dark);
+const tb = document.getElementById("theme");
+tb.textContent = dark ? "Ver versión clara" : "Ver versión oscura";
+tb.onclick = () => location.search = dark ? "" : "?oscuro";
 document.querySelectorAll("[data-qr]").forEach(el => {
   const q = qrcode(0, el.dataset.ec || "M"); q.addData(el.dataset.qr); q.make();
   el.innerHTML = q.createSvgTag({cellSize: 8, margin: 4, scalable: true});
