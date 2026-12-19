@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vuelo 24·12 — QR para imprimir</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+/* Hoja carta (Colombia). Imprimir al 100 %, sin "ajustar a la página", márgenes del navegador en ninguno. */
+@page{size:letter;margin:0}
+:root{
+  --ink:#111; --muted:#6b6b6b; --line:#cfcfcf;
+  --red:#e0243f; --green:#0f9e5d; --gold:#c99a1e;
+  --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"General Sans",system-ui,sans-serif; --serif:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9e9e9}
+body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:21.59cm;height:27.94cm;margin:24px auto;background:#fff;padding:1cm 1.2cm .9cm;position:relative;
+  box-shadow:0 10px 40px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;align-content:start;gap:.55cm .9cm}
+@media print{html{background:#fff}.sheet{margin:0;box-shadow:none}.no-print{display:none!important}}
+
+.sheet-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:.25cm}
+.sheet-head b{font-weight:600;font-size:15pt;letter-spacing:-.01em}
+.micro{font-family:var(--mono);font-size:6.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.micro.ink{color:var(--ink)}
+
+/* Línea de corte */
+.cut{position:relative;border:1px dashed var(--line)}
+.cut::before{content:"✂";position:absolute;top:-.62em;left:.5cm;background:#fff;padding:0 4px;color:var(--muted);font-size:9pt;line-height:1}
+
+/* Guirnalda de bombillos (rojo · verde · dorado) */
+.lights{display:flex;gap:7px;align-items:center;justify-content:center}
+.lights i{width:6px;height:8px;border-radius:50% 50% 45% 45%;display:block}
+.lights i:nth-child(3n+1){background:var(--red)} .lights i:nth-child(3n+2){background:var(--green)} .lights i:nth-child(3n){background:var(--gold)}
+
+/* QR: zona blanca alrededor (4 módulos) para que se lea bien */
+.qr svg{display:block;width:100%;height:auto}
+.code{font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-align:center}
+.title{font-family:var(--serif);font-style:italic;font-size:15pt;line-height:1.1}
+.tag{display:inline-block;font-family:var(--mono);font-size:6.5pt;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:99px;padding:2px 8px}
+
+/* ---------- 01 · Espejo: ticket pequeño con muescas ---------- */
+.ticket{width:6.6cm;justify-self:center;align-self:start;padding:.35cm}
+.ticket .inner{border:1.5px solid var(--ink);border-radius:10px;padding:.4cm .45cm .35cm;position:relative;overflow:hidden}
+.ticket .tear{position:relative}
+.ticket .tear::before,.ticket .tear::after{content:"";position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.ticket .tear::before{left:-9px} .ticket .tear::after{right:-9px}
+.ticket .row{display:flex;justify-content:space-between;align-items:center}
+.ticket .title{margin:.2cm 0 .25cm}
+.ticket .qr{width:4.2cm;margin:0 auto}
+.ticket .tear{border-top:1.5px dashed var(--ink);margin:.35cm -.45cm .25cm}
+.ticket .code{font-size:9pt}
+.ticket .foot{text-align:center;margin-top:.15cm}
+
+/* ---------- 05 · Árbol: adorno redondo para colgar ---------- */
+.ornament{justify-self:center;align-self:start;width:7.8cm;padding:.3cm;display:flex;flex-direction:column;align-items:center}
+.ornament .cap{width:1.5cm;height:.7cm;border:1.5px solid var(--ink);border-bottom:none;border-radius:4px 4px 0 0;position:relative;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 3px,#fff 3px 6px)}
+.ornament .cap::before{content:"";position:absolute;left:50%;top:-.55cm;width:.55cm;height:.55cm;margin-left:-.275cm;border:1.5px solid var(--ink);border-radius:50%}
+.ornament .ball{width:7cm;height:7cm;border-radius:50%;border:1.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;background:radial-gradient(circle at 50% 50%,#fff 58%,transparent 58.5%),conic-gradient(from 0deg,var(--red) 0 33.3%,var(--green) 0 66.6%,var(--gold) 0)}
+.ornament .ball::after{content:"";position:absolute;inset:.42cm;border-radius:50%;border:1px solid var(--ink)}
+.ornament .qr{width:3.4cm;position:relative;z-index:1}
+.ornament .micro{position:relative;z-index:1}
+.ornament .code{font-size:7.5pt;margin-top:.12cm;position:relative;z-index:1}
+.ornament .hint{margin-top:.3cm;text-align:center}
+
+/* ---------- 04 · Carro: tarjeta grande para el tablero ---------- */
+.dash{grid-column:1/-1;display:grid;grid-template-columns:8.6cm 1fr;gap:.8cm;align-items:stretch;padding:.4cm}
+.dash .card{border:2px solid var(--ink);border-radius:14px;padding:.4cm .45cm;display:flex;flex-direction:column;gap:.25cm}
+.dash .band{height:.35cm;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#fff 10px 20px)}
+.dash .qr{width:7cm;align-self:center}
+.dash .code{font-size:12pt}
+.dash .row{display:flex;justify-content:space-between;align-items:center}
+.dash .side{display:flex;flex-direction:column;justify-content:space-between;padding:.2cm 0}
+.dash .big{font-family:var(--serif);font-style:italic;font-size:26pt;line-height:1}
+.dash ol{font-size:8.5pt;line-height:1.5;padding-left:1.1em;color:#333}
+.dash ol li{margin-bottom:.12cm}
+
+/* ---------- Repuestos para el organizador ---------- */
+.spares{grid-column:1/-1;display:flex;gap:.5cm;align-items:center;border-top:1px solid var(--ink);padding-top:.3cm}
+.spares .s{display:flex;gap:.25cm;align-items:center;border:1px dashed var(--line);padding:.2cm .3cm}
+.spares .qr{width:2cm}
+.spares .code{font-size:6.5pt;text-align:left}
+
+.toolbar{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;font-family:var(--mono);font-size:12px}
+.toolbar button{padding:10px 16px;border-radius:99px;border:1px solid #111;background:#111;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="sheet-head">
+    <div><span class="micro">✦ Vuelo 24·12 · Hoja del organizador</span><br><b>Códigos QR para esconder</b></div>
+    <span class="micro">Imprimir al 100 % · carta</span>
+  </header>
+
+  <!-- 01 · Espejo -->
+  <div class="cut ticket">
+    <div class="inner">
+      <div class="row"><span class="micro ink">✦ Vuelo 24·12</span><span class="tag">Escala 01</span></div>
+      <p class="title">Primer destello</p>
+      <div class="qr" data-qr="VN-QR-ESPEJO" data-ec="Q"></div>
+      <div class="tear"></div>
+      <p class="code">VN-QR-ESPEJO</p>
+      <p class="micro foot">Escanéame desde la app</p>
+    </div>
+  </div>
+
+  <!-- 05 · Árbol -->
+  <div class="cut ornament">
+    <div class="cap"></div>
+    <div class="ball">
+      <span class="micro ink">Escala 05 · Última</span>
+      <div class="qr" data-qr="VN-QR-ARBOL" data-ec="Q"></div>
+      <p class="code">VN-QR-ARBOL</p>
+    </div>
+    <p class="title hint">Luces de casa</p>
+  </div>
+
+  <!-- 04 · Carro -->
+  <div class="cut dash">
+    <div class="card">
+      <div class="row"><span class="micro ink">✦ Vuelo 24·12</span><span class="tag">Escala 04</span></div>
+      <div class="band"></div>
+      <div class="qr" data-qr="VN-QR-CARRO" data-ec="H"></div>
+      <p class="code">VN-QR-CARRO</p>
+      <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="side">
+      <div>
+        <span class="micro">Para el tablero del carro</span>
+        <p class="big" style="margin-top:.2cm">Motor en reposo</p>
+      </div>
+      <ol>
+        <li>Recorta por la línea punteada (solo la tarjeta de la izquierda).</li>
+        <li>Apóyala contra el parabrisas, por dentro, con el QR mirando hacia afuera.</li>
+        <li>Pruébala desde afuera con la app: si el reflejo molesta, inclínala un poco o pon un cartón negro detrás.</li>
+        <li>El espejo: pega el ticket en el borde con cinta. El árbol: cuelga el adorno por el aro con una cinta roja.</li>
+      </ol>
+      <p class="micro">Si un QR no lee, ella puede escribir el código impreso debajo.</p>
+    </div>
+  </div>
+
+  <!-- Repuestos -->
+  <footer class="spares">
+    <span class="micro ink" style="writing-mode:vertical-rl;transform:rotate(180deg)">Repuestos</span>
+    <div class="s"><div class="qr" data-qr="VN-QR-ESPEJO"></div><div><span class="micro">Escala 01</span><p class="code">VN-QR-ESPEJO</p></div></div>
+    <div class="s"><div class="qr" data-qr="VN-QR-CARRO"></div><div><span class="micro">Escala 04</span><p class="code">VN-QR-CARRO</p></div></div>
+    <div class="s"><div class="qr" data-qr="VN-QR-ARBOL"></div><div><span class="micro">Escala 05</span><p class="code">VN-QR-ARBOL</p></div></div>
+  </footer>
+</main>
+
+<div class="toolbar no-print"><button onclick="print()">Imprimir</button></div>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+// Los códigos deben coincidir con CONFIG.retos[].answers de index.html.
+document.querySelectorAll("[data-qr]").forEach(el => {
+  const q = qrcode(0, el.dataset.ec || "M"); q.addData(el.dataset.qr); q.make();
+  el.innerHTML = q.createSvgTag({cellSize: 8, margin: 4, scalable: true});
+});
+</script>
+</body>
+</html>
